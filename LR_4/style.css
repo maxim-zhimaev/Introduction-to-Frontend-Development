@@ -1,0 +1,384 @@
+/* Подключаем шрифт Google Fonts для заголовков */
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@600&display=swap');
+
+/* ===== 1. Блочная модель и переменные ===== */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+:root {
+    --bg-color: #f2f4f7;
+    --text-color: #2d3436;
+    --dark-bg: #24292f;
+    --nav-bg: #32383f;
+    --accent-color: #2563eb;
+    --border-color: #d8dee4;
+    --card-bg: #ffffff;
+    --gap: 20px;
+}
+
+html {
+    font-size: 16px;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    font-family: Arial, sans-serif;
+    font-size: 1rem;
+    color: var(--text-color);
+    background-color: var(--bg-color);
+
+    /* ===== 2. Общий каркас всей страницы на CSS Grid (2 боковые панели) ===== */
+    display: grid;
+    grid-template-columns: 260px minmax(0, 1fr) 260px;
+    grid-template-rows: auto 1fr auto;
+    grid-template-areas:
+        "header header header"
+        "left   main   right"
+        "footer footer footer";
+    gap: var(--gap);
+}
+
+/* ===== 3. Основные зоны каркаса ===== */
+header {
+    grid-area: header;
+    background-color: var(--dark-bg);
+    color: #ffffff;
+    padding: 20px 32px;
+    border-bottom: 3px solid var(--accent-color);
+}
+
+.header-top {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 16px;
+}
+
+#logo {
+    border: 2px solid #9ca3af;
+    border-radius: 6px;
+}
+
+nav {
+    background-color: var(--nav-bg);
+    padding: 10px 16px;
+    border: 1px solid #424a53;
+}
+
+nav ul {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+nav a {
+    display: block;
+    padding: 6px 12px;
+    color: #f3f4f6;
+    text-decoration: none;
+}
+
+nav a:visited { color: #d1d5db; }
+nav a:hover   { color: #ffffff; background-color: var(--accent-color); text-decoration: underline; }
+nav a:active  { background-color: #1d4ed8; }
+
+/* Левая и правая боковые панели */
+.sidebar-left,
+.sidebar-right {
+    min-width: 0;
+    padding: 16px;
+    background-color: #f0f4f8;
+    border: 1px solid #cbd5e1;
+    align-self: start;
+    font-size: 0.95rem;
+    overflow-wrap: break-word;
+}
+
+.sidebar-left {
+    grid-area: left;
+    margin-left: var(--gap);
+}
+
+.sidebar-right {
+    grid-area: right;
+    margin-right: var(--gap);
+}
+
+/* В узких боковых панелях выравниваем текст по левому краю, без растянутых пробелов */
+.sidebar-left p,
+.sidebar-right p {
+    text-align: left;
+    line-height: 1.45;
+}
+
+.sidebar-left ul,
+.sidebar-right ul {
+    padding-left: 18px;
+    margin: 0;
+}
+
+.sidebar-right blockquote {
+    padding: 10px 12px;
+    font-size: 0.9rem;
+    text-align: left;
+}
+
+/* Основной контент */
+main {
+    grid-area: main;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: var(--gap);
+    padding: 24px;
+    background-color: var(--card-bg);
+    border: 1px solid var(--border-color);
+}
+
+section {
+    padding: 16px;
+    background-color: #fafbfc;
+    border: 1px solid #e5e7eb;
+}
+
+article {
+    padding: 16px;
+    background-color: #f6f8fa;
+    border: 1px solid var(--border-color);
+    border-left: 3px solid var(--accent-color);
+}
+
+footer {
+    grid-area: footer;
+    padding: 16px 32px;
+    background-color: var(--dark-bg);
+    color: #d0d7de;
+    border-top: 3px solid var(--accent-color);
+    text-align: center;
+}
+
+/* ===== 4. Типографика, ссылки, списки, цитаты ===== */
+h1, h2, h3, h4, h5, h6 {
+    font-family: 'Montserrat', Arial, sans-serif;
+    margin-top: 0;
+}
+
+h1 { font-size: 1.8rem;  color: #ffffff; margin-bottom: 0; }
+h2 { font-size: 1.4rem;  color: #1f2937; margin-bottom: 12px; }
+h3 { font-size: 1.15rem; color: #334155; margin-bottom: 8px; }
+
+p {
+    text-align: justify;
+    line-height: 1.5;
+    margin: 0 0 10px;
+}
+
+footer p {
+    text-align: center;
+    margin: 0;
+}
+
+a { color: var(--accent-color); text-decoration: none; }
+a:visited { color: #4f46e5; }
+a:hover   { color: #1d4ed8; text-decoration: underline; }
+a:active  { color: #1e3a8a; }
+
+ul {
+    list-style-type: square;
+    padding-left: 20px;
+}
+
+blockquote {
+    font-style: italic;
+    color: #4b5563;
+    padding: 12px 16px;
+    margin: 12px 0 0;
+    background-color: #ffffff;
+    border: 1px solid var(--border-color);
+    border-left: 3px solid var(--accent-color);
+}
+
+.important { color: #b91c1c; font-weight: bold; }
+.highlight { background-color: #fef3c7; padding: 1px 4px; }
+
+img {
+    max-width: 100%;
+    height: auto;
+}
+
+/* ===== 5. Внутренние раскладки (Flexbox и адаптивные Grid-сетки) ===== */
+.flex-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+}
+
+.flex-row > * {
+    flex: 1 1 220px;
+}
+
+.about-grid {
+    display: grid;
+    grid-template-columns: 260px 1fr;
+    gap: 20px;
+    align-items: start;
+}
+
+.about-grid figure {
+    margin: 0;
+}
+
+.about-grid figcaption {
+    margin-top: 8px;
+    font-size: 0.9rem;
+    color: #4b5563;
+}
+
+.friends-flex {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.friend-card {
+    flex: 1 1 200px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 14px;
+    background-color: var(--card-bg);
+    border: 1px solid var(--border-color);
+    border-top: 3px solid var(--accent-color);
+}
+
+.friend-card__head {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.cards-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 16px;
+}
+
+.card {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 14px;
+    background-color: var(--card-bg);
+    border: 1px solid var(--border-color);
+    border-top: 3px solid var(--accent-color);
+}
+
+.card p {
+    text-align: left;
+}
+
+.students-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+    gap: 10px;
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.students-grid li {
+    padding: 10px 12px;
+    background-color: var(--card-bg);
+    border: 1px solid var(--border-color);
+    font-size: 0.95rem;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 12px 0;
+    background-color: var(--card-bg);
+}
+
+th, td {
+    border: 1px solid var(--border-color);
+    padding: 8px 10px;
+    text-align: left;
+}
+
+th {
+    background-color: var(--dark-bg);
+    color: #ffffff;
+}
+
+tr:nth-child(even) {
+    background-color: #f6f8fa;
+}
+
+/* ===== 6. Адаптивность (медиазапросы) ===== */
+@media (max-width: 1100px) {
+    body {
+        grid-template-columns: 220px minmax(0, 1fr);
+        grid-template-areas:
+            "header header"
+            "left   main"
+            "right  right"
+            "footer footer";
+    }
+
+    main {
+        margin-right: var(--gap);
+    }
+
+    .sidebar-right {
+        margin: 0 var(--gap);
+    }
+}
+
+@media (max-width: 768px) {
+    body {
+        grid-template-columns: 1fr;
+        grid-template-areas:
+            "header"
+            "left"
+            "main"
+            "right"
+            "footer";
+    }
+
+    header {
+        padding: 16px;
+    }
+
+    .sidebar-left,
+    main,
+    .sidebar-right {
+        margin: 0 12px;
+    }
+
+    nav ul {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 6px;
+    }
+
+    nav a {
+        text-align: center;
+        border: 1px solid #424a53;
+    }
+
+    .about-grid {
+        grid-template-columns: 1fr;
+    }
+}

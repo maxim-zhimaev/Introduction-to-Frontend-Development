@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Сложные программные системы (ИСПС)</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <div class="header-top">
+            <img id="logo" src="imgur/logo.jpg" alt="Логотип сайта" width="64" height="64">
+            <h1>Инженерия сложных программных систем</h1>
+        </div>
+        <nav>
+            <ul>
+                <li><a href="index.html">Главная</a></li>
+                <li><a href="about.html">Обо мне</a></li>
+                <li><a href="friends.html">Мои друзья</a></li>
+                <li><a href="hobbies.html">Увлечения</a></li>
+                <li><a href="group.html">Группа</a></li>
+                <li><a href="sps.html">СПС</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <aside class="sidebar-left">
+        <h3>Структура</h3>
+        <ul>
+            <li><a href="#context">Контекст</a></li>
+            <li><a href="#layers">Архитектура</a></li>
+            <li><a href="#stack">Стек и интерфейсы</a></li>
+            <li><a href="#future">Развитие</a></li>
+        </ul>
+    </aside>
+
+    <main>
+        <section id="context">
+            <h2>Архитектурный контекст</h2>
+            <p><span class="important">Сложная программная система (СПС)</span> — распределённый программный комплекс из взаимодействующих сервисов, баз данных и клиентских панелей. Главные требования — <span class="highlight">отказоустойчивость</span>, масштабируемость и прозрачный мониторинг.</p>
+        </section>
+
+        <!-- Архитектурные слои и компоненты (CSS Grid) -->
+        <article id="layers">
+            <h2>Архитектурные слои и ключевые компоненты</h2>
+            <div class="cards-grid">
+                <div class="card">
+                    <h3>Клиентский слой</h3>
+                    <p>Веб-панели операторов, дашборды мониторинга и адаптивные интерфейсы.</p>
+                </div>
+                <div class="card">
+                    <h3>Серверная логика</h3>
+                    <p>Микросервисы, обработка событий, авторизация и бизнес-правила.</p>
+                </div>
+                <div class="card">
+                    <h3>Слой данных</h3>
+                    <p>Реляционные БД, кэширование и долговременные журналы телеметрии.</p>
+                </div>
+                <div class="card">
+                    <h3>Инфраструктура</h3>
+                    <p>Контейнеризация, оркестрация, CI/CD и система контроля версий.</p>
+                </div>
+            </div>
+        </article>
+
+        <!-- Интерфейсы и стек (Flexbox + таблица) -->
+        <section id="stack">
+            <h2>Интерфейсы и технологический стек</h2>
+            <div class="flex-row">
+                <div class="card">
+                    <h3>Внешние интерфейсы</h3>
+                    <p>REST API, WebSocket для потоковой телеметрии и веб-консоль управления.</p>
+                </div>
+                <div class="card">
+                    <h3>Внутренние интерфейсы</h3>
+                    <p>Брокеры сообщений и gRPC-каналы для быстрого обмена между сервисами.</p>
+                </div>
+            </div>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Слой системы</th>
+                        <th>Назначение</th>
+                        <th>Технологии</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Клиентская часть</td>
+                        <td>Интерфейс оператора и панели мониторинга</td>
+                        <td>HTML5, CSS3 (Grid / Flexbox), JS</td>
+                    </tr>
+                    <tr>
+                        <td>Серверная логика</td>
+                        <td>Обработка запросов и бизнес-правила</td>
+                        <td>Python, C#, Java</td>
+                    </tr>
+                    <tr>
+                        <td>Хранение данных</td>
+                        <td>Базы данных и журналы событий</td>
+                        <td>PostgreSQL, Redis</td>
+                    </tr>
+                    <tr>
+                        <td>Инфраструктура</td>
+                        <td>Контейнеризация и деплой</td>
+                        <td>Git, Docker, Linux</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+        <!-- Направления развития (CSS Grid) -->
+        <article id="future">
+            <h2>Направления развития</h2>
+            <div class="cards-grid">
+                <div class="card">
+                    <h3>Наблюдаемость</h3>
+                    <p>Централизованный сбор метрик, логов и трассировки запросов.</p>
+                </div>
+                <div class="card">
+                    <h3>Автоматизация</h3>
+                    <p>Автоматическое масштабирование узлов под нагрузкой и самовосстановление.</p>
+                </div>
+                <div class="card">
+                    <h3>Доступность</h3>
+                    <p>Адаптация панелей под любые экраны и стандарты доступности (WCAG).</p>
+                </div>
+            </div>
+        </article>
+    </main>
+
+    <aside class="sidebar-right">
+        <h3>Примечание</h3>
+        <blockquote>
+            «Комбинация CSS Grid для каркаса и Flexbox для компонентов позволяет точно и предсказуемо отражать архитектуру СПС.»
+        </blockquote>
+    </aside>
+
+    <footer>
+        <p>&copy; 2026 Личный сайт студента СКФУ · Профиль ИСПС</p>
+    </footer>
+</body>
+</html>

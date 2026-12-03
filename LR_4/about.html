@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Обо мне</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <div class="header-top">
+            <img id="logo" src="imgur/logo.jpg" alt="Логотип сайта" width="64" height="64">
+            <h1>Информация обо мне</h1>
+        </div>
+        <nav>
+            <ul>
+                <li><a href="index.html">Главная</a></li>
+                <li><a href="about.html">Обо мне</a></li>
+                <li><a href="friends.html">Мои друзья</a></li>
+                <li><a href="hobbies.html">Увлечения</a></li>
+                <li><a href="group.html">Группа</a></li>
+                <li><a href="sps.html">СПС</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <aside class="sidebar-left">
+        <h3>Навигация</h3>
+        <ul>
+            <li><a href="#bio">Биография</a></li>
+            <li><a href="#skills">Мои навыки</a></li>
+        </ul>
+    </aside>
+
+    <main>
+        <!-- Двухколоночная структура «фото + текст» на CSS Grid -->
+        <article id="bio">
+            <h2>Биография</h2>
+            <div class="about-grid">
+                <figure>
+                    <img src="imgur/my_photo.jpg" alt="Моя личная фотография за компьютером" width="260" height="260">
+                    <figcaption>Студент группы ПИЖ-б-о-26-2 Жимаев Максим</figcaption>
+                </figure>
+                <div>
+                    <p>Я студент Северо-Кавказского федерального университета. Моя <a href="group.html">учебная группа</a> изучает современные направления в разработке программного обеспечения.</p>
+                    <p>Увлекаюсь компьютерами и программированием. Мне интересно разбираться в том, как устроены программы, писать код и выполнять математические вычисления.</p>
+                </div>
+            </div>
+        </article>
+
+        <!-- Адаптивная сетка карточек навыков на CSS Grid -->
+        <section id="skills">
+            <h2>Мои навыки</h2>
+            <div class="cards-grid">
+                <div class="card">
+                    <h3>Окружение</h3>
+                    <p>Настройка рабочего окружения в Windows и организация файловой структуры проектов.</p>
+                </div>
+                <div class="card">
+                    <h3>Инструменты</h3>
+                    <p>Работа в IDE: PyCharm, IntelliJ IDEA, VS Code, CLion и контроль версий Git.</p>
+                </div>
+                <div class="card">
+                    <h3>Математика</h3>
+                    <p>Решение задач по линейной алгебре и высшей математике.</p>
+                </div>
+                <div class="card">
+                    <h3>Веб-вёрстка</h3>
+                    <p>Семантический HTML5, CSS3, блочная модель, Flexbox и CSS Grid.</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <aside class="sidebar-right">
+        <h3>Мой код</h3>
+        <p>Мои репозитории и проекты можно найти здесь: <a href="https://github.com/maxim-zhimaev?tab=repositories" target="_blank" rel="noopener noreferrer">GitHub профиль</a>.</p>
+    </aside>
+
+    <footer>
+        <p>&copy; 2026 Личный сайт студента СКФУ</p>
+    </footer>
+</body>
+</html>
