@@ -1,0 +1,204 @@
+/* Подключаем шрифт Google Fonts для заголовков */
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@600&display=swap');
+
+/* ===== 1. CSS-переменные (спокойная палитра) ===== */
+:root {
+    --bg-color: #f2f4f7;        /* светло-серый фон страницы */
+    --text-color: #2d3436;      /* тёмно-серый текст */
+    --dark-bg: #24292f;         /* тёмный графит для шапки и подвала */
+    --accent-color: #2563eb;    /* сдержанный синий акцент */
+    --border-color: #d8dee4;    /* мягкая серая рамка */
+}
+
+/* ===== 2. Общие стили документа ===== */
+html {
+    font-size: 16px;            /* база для расчёта rem */
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    font-size: 1rem;            /* 1rem = 16px */
+    color: var(--text-color);
+    background-color: var(--bg-color);
+}
+
+/* ===== 3. Семантические блоки (у каждого свой спокойный фон, отступ и рамка) ===== */
+header {
+    background-color: var(--dark-bg);
+    color: #ffffff;
+    padding: 20px;
+    border-bottom: 3px solid var(--accent-color);
+}
+
+nav {
+    background-color: #32383f;
+    padding: 10px 15px;
+    border: 1px solid #424a53;
+    margin-top: 15px;
+}
+
+main {
+    max-width: 960px;
+    background-color: #ffffff;
+    padding: 25px;
+    margin: 20px auto;
+    border: 1px solid var(--border-color);
+}
+
+section {
+    background-color: #fafbfc;
+    padding: 15px;
+    margin-bottom: 15px;
+    border: 1px solid #e5e7eb;
+}
+
+article {
+    background-color: #f6f8fa;
+    padding: 15px;
+    margin-bottom: 15px;
+    border: 1px solid var(--border-color);
+    border-left: 3px solid var(--accent-color);
+}
+
+aside {
+    background-color: #f0f4f8;
+    padding: 15px;
+    margin-top: 15px;
+    border: 1px solid #cbd5e1;
+}
+
+footer {
+    background-color: var(--dark-bg);
+    color: #d0d7de;
+    padding: 15px;
+    border-top: 3px solid var(--accent-color);
+    text-align: center;
+}
+
+/* ===== 4. Заголовки h1–h6 (разные размеры и спокойные оттенки) ===== */
+h1, h2, h3, h4, h5, h6 {
+    font-family: 'Montserrat', Arial, sans-serif;
+    margin-top: 0;
+}
+
+h1 { font-size: 2rem;   color: #ffffff; }
+h2 { font-size: 1.5rem; color: #1f2937; }
+h3 { font-size: 1.25rem; color: #334155; }
+h4 { font-size: 1.1rem; color: #475569; }
+h5 { font-size: 1rem;   color: #64748b; }
+h6 { font-size: 0.9rem; color: #6b7280; }
+
+/* ===== 5. Абзацы и цитаты ===== */
+p {
+    text-align: justify;
+    line-height: 1.5;
+}
+
+footer p {
+    text-align: center;
+}
+
+blockquote {
+    font-style: italic;
+    color: #4b5563;
+    padding: 12px 15px;
+    margin: 15px 0;
+    background-color: #ffffff;
+    border: 1px solid var(--border-color);
+    border-left: 3px solid var(--accent-color);
+}
+
+/* ===== 6. Горизонтальное меню в nav ===== */
+nav ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+nav li {
+    display: inline-block;
+    margin-right: 12px;
+}
+
+nav a {
+    color: #f3f4f6;
+    text-decoration: none;
+    padding: 5px 10px;
+}
+
+nav a:visited {
+    color: #d1d5db;
+}
+
+nav a:hover {
+    color: #ffffff;
+    background-color: var(--accent-color);
+    text-decoration: underline;
+}
+
+nav a:active {
+    background-color: #1d4ed8;
+}
+
+/* ===== 7. Обычные ссылки и псевдоклассы ===== */
+a {
+    color: var(--accent-color);
+    text-decoration: none;
+}
+
+a:visited {
+    color: #4f46e5;
+}
+
+a:hover {
+    color: #1d4ed8;
+    text-decoration: underline;
+}
+
+a:active {
+    color: #1e3a8a;
+}
+
+/* ===== 8. Списки ===== */
+ul {
+    list-style-type: square;
+}
+
+/* ===== 9. Классы и идентификатор ===== */
+.important {
+    color: #b91c1c;
+    font-weight: bold;
+}
+
+.highlight {
+    background-color: #fef3c7;
+    padding: 1px 4px;
+}
+
+#logo {
+    border: 2px solid #9ca3af;
+}
+
+/* ===== 10. Таблицы (для sps.html) ===== */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 15px 0;
+    background-color: #ffffff;
+}
+
+th, td {
+    border: 1px solid var(--border-color);
+    padding: 8px 10px;
+    text-align: left;
+}
+
+th {
+    background-color: var(--dark-bg);
+    color: #ffffff;
+}
+
+tr:nth-child(even) {
+    background-color: #f6f8fa;
+}
