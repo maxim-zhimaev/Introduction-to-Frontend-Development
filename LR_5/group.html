@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Моя группа</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <div class="header-top">
+            <img id="logo" src="imgur/logo.jpg" alt="Логотип сайта" width="64" height="64">
+            <h1>Группа ПИЖ-б-о-26-2</h1>
+        </div>
+        <nav>
+            <input type="checkbox" id="menu-toggle" class="menu-toggle">
+            <label for="menu-toggle" class="burger">&#9776; Меню</label>
+            <ul class="nav-list">
+                <li><a href="index.html">Главная</a></li>
+                <li><a href="about.html">Обо мне</a></li>
+                <li><a href="friends.html">Мои друзья</a></li>
+                <li><a href="hobbies.html">Увлечения</a></li>
+                <li><a href="group.html">Группа</a></li>
+                <li><a href="sps.html">СПС</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <aside class="sidebar-left">
+        <h3>О группе</h3>
+        <picture>
+            <source media="(min-width: 768px)" srcset="imgur/group_emblem.jpg">
+            <img src="imgur/group_emblem.jpg" alt="Эмблема группы ПИЖ-б-о-26-2" width="180" height="180">
+        </picture>
+        <p>Направление: Инженерия сложных программных систем (28 студентов).</p>
+    </aside>
+
+    <main>
+        <section>
+            <h2>Наша группа</h2>
+            <p>Мы вместе изучаем основы IT, алгоритмизацию и разработку веб-интерфейсов. Подробнее обо мне можно почитать на <a href="index.html">главной странице</a>.</p>
+
+            <!-- Адаптивная таблица: на телефонах строки превращаются в карточки -->
+            <h3>Учебный профиль и ключевые дисциплины</h3>
+            <div class="table-wrap">
+                <table class="adaptive-table">
+                    <thead>
+                        <tr>
+                            <th>Дисциплина</th>
+                            <th>Направление</th>
+                            <th>Формат контроля</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td data-label="Дисциплина">Введение во frontend-разработку</td>
+                            <td data-label="Направление">HTML5, CSS3, адаптивная вёрстка, Figma</td>
+                            <td data-label="Контроль">Лабораторные работы</td>
+                        </tr>
+                        <tr>
+                            <td data-label="Дисциплина">Высшая математика</td>
+                            <td data-label="Направление">Математический анализ и линейная алгебра</td>
+                            <td data-label="Контроль">Экзамен и расчётные задания</td>
+                        </tr>
+                        <tr>
+                            <td data-label="Дисциплина">Программирование</td>
+                            <td data-label="Направление">Алгоритмы, структуры данных, Git</td>
+                            <td data-label="Контроль">Практические работы</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <article>
+            <h2>Список студентов</h2>
+            <ul class="students-grid">
+                <li>Тоторкулова Айхан Рашидовна</li>
+                <li>Панюков Алексей Юрьевич</li>
+                <li>Игнатова Анастасия Владимировна</li>
+                <li>Тукаева Анастасия Маратовна</li>
+                <li>Сологуб Андрей Александрович</li>
+                <li>Мирзаханян Артём Геннадьевич</li>
+                <li>Мойдунова Арууке Шекербековна</li>
+                <li>Мовзалевская Валентина Валентиновна</li>
+                <li>Москвитин Владимир Русланович</li>
+                <li>Шальнев Георгий Сергеевич</li>
+                <li>Попков Иван Александрович</li>
+                <li>Вдовыдченко Иван Андреевич</li>
+                <li>Путятин Игорь Николаевич</li>
+                <li>Бакандила Изаак Давид Ле Руа</li>
+                <li>Спирянов Илья Вячеславович</li>
+                <li>Тюнин Кирилл Владиславович</li>
+                <li>Дрищёв Кирилл Сергеевич</li>
+                <li>Павлючков Максим Анатольевич</li>
+                <li>Фальчиков Максим Сергеевич</li>
+                <li>Жимаев Максим Юрьевич</li>
+                <li>Захаров Павел Андреевич</li>
+                <li>Стрелков Роман Викторович</li>
+                <li>Рамалданов Рустам Тельманович</li>
+                <li>Трушинский Степан Андреевич</li>
+                <li>Тоев Умар Аюбович</li>
+                <li>Тагиров Эдгар Намикович</li>
+                <li>Магомадов Юсуп Муслимович</li>
+                <li>Сафонов Ярослав Витальевич</li>
+            </ul>
+        </article>
+    </main>
+
+    <aside class="sidebar-right">
+        <h3>Институт</h3>
+        <p>Занятия проходят в корпусах Северо-Кавказского федерального университета (Институт перспективной инженерии).</p>
+    </aside>
+
+    <footer>
+        <p>&copy; 2026 Личный сайт студента СКФУ</p>
+    </footer>
+</body>
+</html>

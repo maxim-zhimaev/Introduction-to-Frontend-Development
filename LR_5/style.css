@@ -1,0 +1,628 @@
+/* Подключаем шрифт Google Fonts для заголовков */
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@600&display=swap');
+
+/* ===== 1. Блочная модель и CSS-переменные (светлая тема по умолчанию) ===== */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+:root {
+    --bg-color: #f2f4f7;
+    --text-color: #2d3436;
+    --muted-text: #4b5563;
+    --heading-h2: #1f2937;
+    --heading-h3: #334155;
+    --dark-bg: #24292f;
+    --nav-bg: #32383f;
+    --accent-color: #2563eb;
+    --border-color: #d8dee4;
+    --card-bg: #ffffff;
+    --section-bg: #fafbfc;
+    --article-bg: #f6f8fa;
+    --sidebar-bg: #f0f4f8;
+    --sidebar-border: #cbd5e1;
+    --highlight-bg: #fef3c7;
+    --important-color: #b91c1c;
+    --gap: 0.75rem;
+}
+
+/* Автоматическая тёмная тема через медиазапрос */
+@media (prefers-color-scheme: dark) {
+    :root {
+        --bg-color: #0d1117;
+        --text-color: #e6edf3;
+        --muted-text: #9da7b3;
+        --heading-h2: #f0f6fc;
+        --heading-h3: #c9d1d9;
+        --dark-bg: #161b22;
+        --nav-bg: #21262d;
+        --accent-color: #58a6ff;
+        --border-color: #30363d;
+        --card-bg: #161b22;
+        --section-bg: #1c2128;
+        --article-bg: #21262d;
+        --sidebar-bg: #161b22;
+        --sidebar-border: #30363d;
+        --highlight-bg: #4d3800;
+        --important-color: #ff7b72;
+    }
+}
+
+/* ===== 2. Базовые стили — MOBILE FIRST (< 768px) ===== */
+html {
+    font-size: 14px; /* уменьшенный базовый шрифт для телефонов */
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    font-family: Arial, sans-serif;
+    font-size: 1rem;
+    color: var(--text-color);
+    background-color: var(--bg-color);
+
+    /* Каркас на мобильных: 1 колонка, правая панель скрыта, левая под main */
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto 1fr auto auto;
+    grid-template-areas:
+        "header"
+        "main"
+        "left"
+        "footer";
+    gap: var(--gap);
+}
+
+/* ===== 3. Шапка и CSS-бургер-меню (:checked) ===== */
+header {
+    grid-area: header;
+    background-color: var(--dark-bg);
+    color: #ffffff;
+    padding: 1rem;
+    border-bottom: 3px solid var(--accent-color);
+}
+
+.header-top {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin-bottom: 0.75rem;
+}
+
+#logo {
+    width: 48px;
+    height: 48px;
+    border: 2px solid #9ca3af;
+    border-radius: 6px;
+    flex-shrink: 0;
+}
+
+nav {
+    background-color: var(--nav-bg);
+    padding: 0.5rem 0.75rem;
+    border: 1px solid #424a53;
+}
+
+/* Скрытый чекбокс переключателя бургер-меню */
+.menu-toggle {
+    display: none;
+}
+
+.burger {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    width: 100%;
+    padding: 0.5rem 0.75rem;
+    color: #f3f4f6;
+    font-weight: bold;
+    cursor: pointer;
+    user-select: none;
+    border: 1px solid #424a53;
+    background-color: var(--dark-bg);
+}
+
+.nav-list {
+    display: none; /* скрыто на телефонах и планшетах до нажатия */
+    flex-direction: column;
+    gap: 0.4rem;
+    list-style: none;
+    margin: 0.5rem 0 0;
+    padding: 0;
+}
+
+/* Раскрытие меню при клике на бургер (чистый CSS) */
+.menu-toggle:checked ~ .nav-list {
+    display: flex;
+}
+
+.nav-list a {
+    display: block;
+    padding: 0.5rem 0.75rem;
+    text-align: center;
+    color: #f3f4f6;
+    text-decoration: none;
+    border: 1px solid #424a53;
+}
+
+.nav-list a:visited { color: #d1d5db; }
+.nav-list a:hover   { color: #ffffff; background-color: var(--accent-color); text-decoration: underline; }
+.nav-list a:active  { background-color: #1d4ed8; }
+
+/* ===== 4. Основные зоны страницы ===== */
+main {
+    grid-area: main;
+    min-width: 0;
+    width: calc(100% - 1.5rem);
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    padding: 1rem;
+    background-color: var(--card-bg);
+    border: 1px solid var(--border-color);
+}
+
+.sidebar-left,
+.sidebar-right {
+    min-width: 0;
+    padding: 1rem;
+    background-color: var(--sidebar-bg);
+    border: 1px solid var(--sidebar-border);
+    align-self: start;
+    font-size: 0.95rem;
+    overflow-wrap: break-word;
+}
+
+.sidebar-left {
+    grid-area: left;
+    width: calc(100% - 1.5rem);
+    margin: 0 auto;
+}
+
+/* На мобильных правая дополнительная панель скрыта */
+.sidebar-right {
+    grid-area: right;
+    display: none;
+}
+
+.sidebar-left p,
+.sidebar-right p {
+    text-align: left;
+    line-height: 1.45;
+}
+
+.sidebar-left ul,
+.sidebar-right ul {
+    padding-left: 1.15rem;
+    margin: 0;
+}
+
+section {
+    padding: 0.9rem;
+    background-color: var(--section-bg);
+    border: 1px solid var(--border-color);
+}
+
+article {
+    padding: 0.9rem;
+    background-color: var(--article-bg);
+    border: 1px solid var(--border-color);
+    border-left: 3px solid var(--accent-color);
+}
+
+footer {
+    grid-area: footer;
+    padding: 1rem;
+    background-color: var(--dark-bg);
+    color: #d0d7de;
+    border-top: 3px solid var(--accent-color);
+    text-align: center;
+}
+
+/* ===== 5. Типографика, ссылки, цитаты и изображения ===== */
+h1, h2, h3, h4, h5, h6 {
+    font-family: 'Montserrat', Arial, sans-serif;
+    margin-top: 0;
+}
+
+h1 { font-size: 1.35rem; color: #ffffff; margin-bottom: 0; }
+h2 { font-size: 1.25rem; color: var(--heading-h2); margin-bottom: 0.65rem; }
+h3 { font-size: 1.05rem; color: var(--heading-h3); margin-bottom: 0.5rem; }
+
+p {
+    text-align: left;
+    line-height: 1.5;
+    margin: 0 0 0.6rem;
+}
+
+footer p {
+    text-align: center;
+    margin: 0;
+}
+
+a { color: var(--accent-color); text-decoration: none; }
+a:visited { color: #6366f1; }
+a:hover   { text-decoration: underline; }
+
+ul {
+    list-style-type: square;
+    padding-left: 1.25rem;
+}
+
+blockquote {
+    font-style: italic;
+    color: var(--muted-text);
+    padding: 0.75rem 1rem;
+    margin: 0.75rem 0 0;
+    background-color: var(--card-bg);
+    border: 1px solid var(--border-color);
+    border-left: 3px solid var(--accent-color);
+}
+
+.important { color: var(--important-color); font-weight: bold; }
+.highlight { background-color: var(--highlight-bg); padding: 0.08rem 0.3rem; }
+
+/* Резиновые изображения */
+img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+}
+
+/* ===== 6. Внутренние раскладки (Mobile: 1 колонка) ===== */
+.flex-row {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+/* Изменение порядка карточек на мобильных через order */
+.priority-card {
+    order: -1;
+}
+
+.about-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1rem;
+    align-items: start;
+}
+
+.about-grid figure {
+    margin: 0;
+}
+
+.about-grid figcaption {
+    margin-top: 0.5rem;
+    font-size: 0.9rem;
+    color: var(--muted-text);
+}
+
+.friends-flex {
+    display: flex;
+    flex-direction: column;
+    gap: 0.9rem;
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.friend-card {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    padding: 0.9rem;
+    background-color: var(--card-bg);
+    border: 1px solid var(--border-color);
+    border-top: 3px solid var(--accent-color);
+}
+
+.friend-card__head {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+}
+
+/* На телефоне — строго 1 колонка */
+.cards-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 0.9rem;
+}
+
+.card {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    padding: 0.9rem;
+    background-color: var(--card-bg);
+    border: 1px solid var(--border-color);
+    border-top: 3px solid var(--accent-color);
+}
+
+.students-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 0.6rem;
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.students-grid li {
+    padding: 0.65rem 0.75rem;
+    background-color: var(--card-bg);
+    border: 1px solid var(--border-color);
+    font-size: 0.95rem;
+}
+
+/* Схема взаимодействия слоёв на sps.html (на телефоне — вертикально) */
+.arch-flow {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.5rem;
+    margin-top: 0.75rem;
+}
+
+.arch-node {
+    padding: 0.65rem 0.85rem;
+    text-align: center;
+    font-weight: bold;
+    background-color: var(--card-bg);
+    border: 1px solid var(--accent-color);
+    border-radius: 4px;
+}
+
+.arch-arrow {
+    text-align: center;
+    font-weight: bold;
+    color: var(--accent-color);
+}
+
+/* ===== 7. Адаптивные таблицы (на телефоне строки превращаются в карточки) ===== */
+.table-wrap {
+    width: 100%;
+    overflow-x: auto;
+    margin: 0.75rem 0;
+}
+
+.adaptive-table {
+    width: 100%;
+    border-collapse: collapse;
+    background-color: var(--card-bg);
+}
+
+.adaptive-table th,
+.adaptive-table td {
+    border: 1px solid var(--border-color);
+    padding: 0.5rem 0.65rem;
+    text-align: left;
+}
+
+.adaptive-table th {
+    background-color: var(--dark-bg);
+    color: #ffffff;
+}
+
+.adaptive-table tr:nth-child(even) {
+    background-color: var(--article-bg);
+}
+
+/* Преобразование строк таблицы в карточки только на узких экранах (< 768px) */
+@media screen and (max-width: 767px) {
+    .adaptive-table thead {
+        display: none;
+    }
+
+    .adaptive-table,
+    .adaptive-table tbody,
+    .adaptive-table tr,
+    .adaptive-table td {
+        display: block;
+        width: 100%;
+    }
+
+    .adaptive-table tr {
+        margin-bottom: 0.75rem;
+        border: 1px solid var(--border-color);
+        border-left: 3px solid var(--accent-color);
+        background-color: var(--card-bg);
+    }
+
+    .adaptive-table td {
+        border: none;
+        border-bottom: 1px solid var(--border-color);
+        display: flex;
+        justify-content: space-between;
+        gap: 0.75rem;
+        text-align: right;
+    }
+
+    .adaptive-table td:last-child {
+        border-bottom: none;
+    }
+
+    .adaptive-table td::before {
+        content: attr(data-label);
+        font-weight: bold;
+        text-align: left;
+        color: var(--heading-h3);
+    }
+}
+
+/* ===== 8. ПЛАНШЕТЫ (768px — 1023px) ===== */
+@media screen and (min-width: 768px) {
+    :root {
+        --gap: 1rem;
+    }
+
+    html {
+        font-size: 15px;
+    }
+
+    body {
+        /* 2 колонки: левая панель + контент, правая панель появляется внизу */
+        grid-template-columns: 210px minmax(0, 1fr);
+        grid-template-rows: auto 1fr auto auto;
+        grid-template-areas:
+            "header header"
+            "left   main"
+            "right  right"
+            "footer footer";
+    }
+
+    header {
+        padding: 1.25rem 1.5rem;
+    }
+
+    #logo {
+        width: 56px;
+        height: 56px;
+    }
+
+    h1 { font-size: 1.6rem; }
+    h2 { font-size: 1.35rem; }
+
+    p {
+        text-align: justify;
+    }
+
+    .card p {
+        text-align: left;
+    }
+
+    .sidebar-left {
+        width: auto;
+        margin: 0 0 0 var(--gap);
+    }
+
+    main {
+        width: auto;
+        margin: 0 var(--gap) 0 0;
+        padding: 1.25rem;
+    }
+
+    /* Показываем правую панель на планшетах и десктопах */
+    .sidebar-right {
+        display: block;
+        width: auto;
+        margin: 0 var(--gap);
+    }
+
+    .flex-row {
+        flex-direction: row;
+        flex-wrap: wrap;
+    }
+
+    .flex-row > * {
+        flex: 1 1 45%;
+    }
+
+    .about-grid {
+        grid-template-columns: 220px minmax(0, 1fr);
+        gap: 1.25rem;
+    }
+
+    .friends-flex {
+        flex-direction: row;
+        flex-wrap: wrap;
+    }
+
+    .friend-card {
+        flex: 1 1 45%;
+    }
+
+    /* Автоматический подбор колонок через Grid auto-fit / auto-fill */
+    .cards-grid {
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    }
+
+    .students-grid {
+        grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    }
+
+    .arch-flow {
+        flex-direction: row;
+        align-items: center;
+        flex-wrap: wrap;
+    }
+
+    .arch-node {
+        flex: 1 1 140px;
+    }
+}
+
+/* ===== 9. ДЕСКТОПЫ (>= 1024px) ===== */
+@media screen and (min-width: 1024px) {
+    :root {
+        --gap: 1.25rem;
+    }
+
+    html {
+        font-size: 16px;
+    }
+
+    body {
+        /* Полноценный 3-колоночный Grid-каркас с двумя боковыми панелями */
+        grid-template-columns: 250px minmax(0, 1fr) 250px;
+        grid-template-rows: auto 1fr auto;
+        grid-template-areas:
+            "header header header"
+            "left   main   right"
+            "footer footer footer";
+    }
+
+    header {
+        padding: 1.25rem 2rem;
+    }
+
+    #logo {
+        width: 64px;
+        height: 64px;
+    }
+
+    h1 { font-size: 1.8rem; }
+    h2 { font-size: 1.4rem; }
+
+    /* На десктопе скрываем бургер и показываем горизонтальное меню */
+    .burger {
+        display: none;
+    }
+
+    .nav-list {
+        display: flex;
+        flex-direction: row;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 0.75rem;
+        margin: 0;
+    }
+
+    .nav-list a {
+        border: none;
+        padding: 0.4rem 0.8rem;
+    }
+
+    main {
+        margin: 0;
+        padding: 1.5rem;
+    }
+
+    .sidebar-right {
+        margin: 0 var(--gap) 0 0;
+    }
+
+    /* Возвращаем исходный порядок карточек на широких экранах */
+    .priority-card {
+        order: 0;
+    }
+
+    .friend-card {
+        flex: 1 1 28%;
+    }
+}
