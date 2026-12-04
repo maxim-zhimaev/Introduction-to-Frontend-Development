@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Главная страница</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <div class="header-top">
+            <img id="logo" src="imgur/logo.jpg" alt="Логотип моего личного сайта" width="64" height="64">
+            <h1>Мой личный сайт</h1>
+        </div>
+        <nav>
+            <input type="checkbox" id="menu-toggle" class="menu-toggle">
+            <label for="menu-toggle" class="burger">&#9776; Меню</label>
+            <ul class="nav-list">
+                <li><a href="index.html">Главная</a></li>
+                <li><a href="about.html">Обо мне</a></li>
+                <li><a href="friends.html">Мои друзья</a></li>
+                <li><a href="hobbies.html">Увлечения</a></li>
+                <li><a href="group.html">Группа</a></li>
+                <li><a href="sps.html">СПС</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <aside class="sidebar-left">
+        <h3>Профиль</h3>
+        <p><strong>Студент:</strong> Жимаев Максим</p>
+        <p><strong>Группа:</strong> ПИЖ-б-о-26-2</p>
+        <p><strong>ВУЗ:</strong> СКФУ</p>
+    </aside>
+
+    <main>
+        <section>
+            <h2>Добро пожаловать!</h2>
+            <p>Я студент группы <span class="important">ПИЖ-б-о-26-2</span>. В лабораторной работе № 6 на все страницы сайта добавлены семантические <span class="highlight">HTML-формы с валидацией и таблицы</span>, кастомная стилизация элементов ввода и панель мониторинга телеметрии СПС.</p>
+        </section>
+
+        <div class="flex-row">
+            <article>
+                <h2>Последние новости</h2>
+                <p>Добавлены подписка на рассылку, форма обратной связи, сложная регистрация, расписание с объединением ячеек и панель телеметрии на странице СПС.</p>
+                <blockquote>
+                    «Простота — залог надёжности.» — Эдсгер Дейкстра
+                </blockquote>
+            </article>
+
+            <article class="priority-card">
+                <h2>Подписка на новости</h2>
+                <p>Оставьте электронную почту, чтобы получать уведомления об обновлениях проекта:</p>
+                <form class="custom-form" action="#" method="post">
+                    <div class="form-field">
+                        <label for="sub-email">Электронная почта:</label>
+                        <div class="form-inline">
+                            <input type="email" id="sub-email" name="sub_email" placeholder="student@ncfu.ru" required>
+                            <button type="submit" class="btn btn-primary">Подписаться</button>
+                        </div>
+                    </div>
+                </form>
+            </article>
+        </div>
+
+        <!-- Форма обратной связи (средний/повышенный уровень) -->
+        <section id="contacts">
+            <h2>Обратная связь (Контакты)</h2>
+            <form class="custom-form" action="#" method="post">
+                <fieldset>
+                    <legend>Отправка сообщения</legend>
+                    <div class="form-grid">
+                        <div class="form-field">
+                            <label for="fb-name">Ваше имя:</label>
+                            <input type="text" id="fb-name" name="fb_name" placeholder="Иван Иванов" minlength="2" maxlength="60" required>
+                        </div>
+                        <div class="form-field">
+                            <label for="fb-email">Email для ответа:</label>
+                            <input type="email" id="fb-email" name="fb_email" placeholder="name@example.com" required>
+                        </div>
+                    </div>
+
+                    <div class="form-field">
+                        <label for="fb-topic">Тема обращения:</label>
+                        <select id="fb-topic" name="fb_topic" required>
+                            <option value="">— Выберите тему —</option>
+                            <option value="study">Учебные проекты</option>
+                            <option value="sps">Архитектура СПС</option>
+                            <option value="collab">Совместная разработка</option>
+                        </select>
+                    </div>
+
+                    <div class="form-field">
+                        <label for="fb-message">Текст сообщения:</label>
+                        <textarea id="fb-message" name="fb_message" rows="4" minlength="10" placeholder="Опишите ваш вопрос или предложение..." required></textarea>
+                    </div>
+
+                    <label class="choice-label">
+                        <input type="checkbox" name="fb_agree" required>
+                        Согласен на обработку персональных данных
+                    </label>
+
+                    <div class="form-actions">
+                        <button type="submit" class="btn btn-primary">Отправить сообщение</button>
+                        <button type="reset" class="btn btn-secondary">Очистить</button>
+                    </div>
+                </fieldset>
+            </form>
+        </section>
+    </main>
+
+    <aside class="sidebar-right">
+        <h3>Мои соцсети</h3>
+        <p>Исходный код и история коммитов размещены в репозитории:</p>
+        <p><a href="https://github.com/maxim-zhimaev?tab=repositories" target="_blank" rel="noopener noreferrer">Мой GitHub профиль</a></p>
+    </aside>
+
+    <footer>
+        <p>&copy; 2026 Личный сайт студента СКФУ</p>
+    </footer>
+</body>
+</html>

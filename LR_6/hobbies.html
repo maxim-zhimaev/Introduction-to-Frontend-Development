@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Мои увлечения</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <div class="header-top">
+            <img id="logo" src="imgur/logo.jpg" alt="Логотип сайта" width="64" height="64">
+            <h1>Увлечения и хобби</h1>
+        </div>
+        <nav>
+            <input type="checkbox" id="menu-toggle" class="menu-toggle">
+            <label for="menu-toggle" class="burger">&#9776; Меню</label>
+            <ul class="nav-list">
+                <li><a href="index.html">Главная</a></li>
+                <li><a href="about.html">Обо мне</a></li>
+                <li><a href="friends.html">Мои друзья</a></li>
+                <li><a href="hobbies.html">Увлечения</a></li>
+                <li><a href="group.html">Группа</a></li>
+                <li><a href="sps.html">СПС</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <aside class="sidebar-left">
+        <h3>Галерея</h3>
+        <p>Иллюстрированные карточки и сводная таблица рейтинга увлечений.</p>
+    </aside>
+
+    <main>
+        <section>
+            <h2>О свободном времени</h2>
+            <p>Свободное время я стараюсь проводить с пользой: изучаю новые инструменты для разработки и провожу время со своими <a href="friends.html">друзьями</a>.</p>
+        </section>
+
+        <article>
+            <h2>Что мне нравится делать</h2>
+            <div class="cards-grid">
+                <div class="card">
+                    <img src="imgur/skiing.jpg" alt="Человек катается на горных лыжах" width="240" height="160">
+                    <h3>Горные лыжи</h3>
+                    <p>Активный зимний отдых и катание на склонах.</p>
+                </div>
+                <div class="card">
+                    <img src="imgur/coding.jpg" alt="Код на экране монитора" width="240" height="160">
+                    <h3>Программирование</h3>
+                    <p>Выполнение практических работ и пет-проектов по коду.</p>
+                </div>
+                <div class="card">
+                    <img src="imgur/gaming.jpg" alt="Геймпад от игровой приставки" width="240" height="160">
+                    <h3>Компьютерные игры</h3>
+                    <p>Командные матчи и прохождение игр с друзьями.</p>
+                </div>
+            </div>
+        </article>
+
+        <!-- Таблица хобби -->
+        <section>
+            <h2>Сводная таблица увлечений</h2>
+            <div class="table-wrap">
+                <table class="data-table">
+                    <caption>Оценка личных увлечений по 10-балльной шкале</caption>
+                    <thead>
+                        <tr>
+                            <th scope="col">Название</th>
+                            <th scope="col">Описание</th>
+                            <th scope="col">Оценка</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <th scope="row">Программирование</th>
+                            <td>Разработка веб-страниц, скриптов на Python и запуск локальных моделей</td>
+                            <td>10 / 10</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">Горные лыжи</th>
+                            <td>Зимние поездки в горы и активный отдых на склонах</td>
+                            <td>9 / 10</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">Компьютерные игры</th>
+                            <td>Совместные сетевые матчи и командная тактика с друзьями</td>
+                            <td>9 / 10</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">Чтение технической литературы</th>
+                            <td>Изучение документации, алгоритмов и архитектуры ПО</td>
+                            <td>8 / 10</td>
+                        </tr>
+                    </tbody>
+                    <tfoot>
+                        <tr>
+                            <td colspan="2">Средняя оценка увлечений:</td>
+                            <td>9.0 / 10</td>
+                        </tr>
+                    </tfoot>
+                </table>
+            </div>
+        </section>
+    </main>
+
+    <aside class="sidebar-right">
+        <h3>Интересный факт</h3>
+        <p>Слово «хобби» изначально означало маленькую лошадку или пони, а в значении «увлечение» стало использоваться с конца XVIII века.</p>
+    </aside>
+
+    <footer>
+        <p>&copy; 2026 Личный сайт студента СКФУ</p>
+    </footer>
+</body>
+</html>

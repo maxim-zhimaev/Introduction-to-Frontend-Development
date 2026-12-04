@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Моя группа</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <div class="header-top">
+            <img id="logo" src="imgur/logo.jpg" alt="Логотип сайта" width="64" height="64">
+            <h1>Группа ПИЖ-б-о-26-2</h1>
+        </div>
+        <nav>
+            <input type="checkbox" id="menu-toggle" class="menu-toggle">
+            <label for="menu-toggle" class="burger">&#9776; Меню</label>
+            <ul class="nav-list">
+                <li><a href="index.html">Главная</a></li>
+                <li><a href="about.html">Обо мне</a></li>
+                <li><a href="friends.html">Мои друзья</a></li>
+                <li><a href="hobbies.html">Увлечения</a></li>
+                <li><a href="group.html">Группа</a></li>
+                <li><a href="sps.html">СПС</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <aside class="sidebar-left">
+        <h3>О группе</h3>
+        <img src="imgur/group_emblem.jpg" alt="Эмблема группы ПИЖ-б-о-26-2" width="180" height="180">
+        <p>Направление: Инженерия сложных программных систем (28 студентов).</p>
+        <ul>
+            <li><a href="#schedule">Расписание</a></li>
+            <li><a href="#registration">Регистрация</a></li>
+            <li><a href="#students">Список группы</a></li>
+        </ul>
+    </aside>
+
+    <main>
+        <!-- Расписание с группировкой по дням (rowspan + несколько tbody) и панелью фильтрации -->
+        <section id="schedule">
+            <h2>Расписание занятий</h2>
+            <div class="table-toolbar" aria-label="Фильтрация расписания">
+                <select aria-label="Фильтр по дню недели">
+                    <option value="all">День: Вся неделя</option>
+                    <option value="mon">Понедельник</option>
+                    <option value="tue">Вторник</option>
+                    <option value="wed">Среда</option>
+                </select>
+                <select aria-label="Фильтр по подгруппе">
+                    <option value="all">Подгруппа: Все</option>
+                    <option value="1">Подгруппа 1</option>
+                    <option value="2">Подгруппа 2</option>
+                </select>
+            </div>
+
+            <div class="table-wrap">
+                <table class="data-table">
+                    <caption>Расписание учебных занятий группы ПИЖ-б-о-26-2</caption>
+                    <thead>
+                        <tr>
+                            <th scope="col">День</th>
+                            <th scope="col">Время</th>
+                            <th scope="col">Предмет</th>
+                            <th scope="col">Подгруппа</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="group-row">
+                            <th colspan="4" scope="colgroup">Начало учебной недели</th>
+                        </tr>
+                        <tr>
+                            <th scope="row" rowspan="2">Понедельник</th>
+                            <td>09:00 – 10:35</td>
+                            <td>Введение во frontend-разработку (Лекция)</td>
+                            <td>Вся группа</td>
+                        </tr>
+                        <tr>
+                            <td>10:45 – 12:20</td>
+                            <td>Введение во frontend-разработку (Лаб.)</td>
+                            <td>Подгруппа 1</td>
+                        </tr>
+                        <tr>
+                            <th scope="row" rowspan="2">Вторник</th>
+                            <td>09:00 – 10:35</td>
+                            <td>Высшая математика (Практика)</td>
+                            <td>Вся группа</td>
+                        </tr>
+                        <tr>
+                            <td>10:45 – 12:20</td>
+                            <td>Алгоритмизация и программирование</td>
+                            <td>Подгруппа 1</td>
+                        </tr>
+                    </tbody>
+                    <tbody>
+                        <tr class="group-row">
+                            <th colspan="4" scope="colgroup">Середина недели</th>
+                        </tr>
+                        <tr>
+                            <th scope="row" rowspan="2">Среда</th>
+                            <td>10:45 – 12:20</td>
+                            <td>Инженерная графика и проектирование</td>
+                            <td>Подгруппа 2</td>
+                        </tr>
+                        <tr>
+                            <td>13:00 – 14:35</td>
+                            <td>Основы архитектуры СПС</td>
+                            <td>Вся группа</td>
+                        </tr>
+                    </tbody>
+                    <tfoot>
+                        <tr>
+                            <td colspan="3">Всего занятий в приведённом расписании:</td>
+                            <td>6 пар</td>
+                        </tr>
+                    </tfoot>
+                </table>
+            </div>
+        </section>
+
+        <!-- Сложная форма регистрации (повышенный уровень) -->
+        <article id="registration">
+            <h2>Регистрация в учебном портале группы</h2>
+            <form class="custom-form" action="#" method="post" enctype="multipart/form-data">
+                <fieldset>
+                    <legend>Личные данные</legend>
+                    <div class="form-grid">
+                        <div class="form-field">
+                            <label for="reg-first-name">Имя:</label>
+                            <input type="text" id="reg-first-name" name="first_name" placeholder="Максим" minlength="2" required>
+                        </div>
+                        <div class="form-field">
+                            <label for="reg-last-name">Фамилия:</label>
+                            <input type="text" id="reg-last-name" name="last_name" placeholder="Жимаев" minlength="2" required>
+                        </div>
+                        <div class="form-field">
+                            <label for="reg-birth">Дата рождения:</label>
+                            <input type="date" id="reg-birth" name="birth_date" min="1980-01-01" max="2012-12-31" required>
+                        </div>
+                        <div class="form-field">
+                            <label for="reg-country">Страна:</label>
+                            <select id="reg-country" name="country" required>
+                                <option value="">— Выберите страну —</option>
+                                <optgroup label="СНГ">
+                                    <option value="ru" selected>Россия</option>
+                                    <option value="by">Беларусь</option>
+                                    <option value="kz">Казахстан</option>
+                                    <option value="kg">Кыргызстан</option>
+                                </optgroup>
+                                <optgroup label="Другие страны">
+                                    <option value="other">Другая страна</option>
+                                </optgroup>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-field">
+                        <label>Пол:</label>
+                        <div class="choice-group">
+                            <label class="choice-label">
+                                <input type="radio" name="gender" value="male" checked required>
+                                Мужской
+                            </label>
+                            <label class="choice-label">
+                                <input type="radio" name="gender" value="female">
+                                Женский
+                            </label>
+                        </div>
+                    </div>
+                </fieldset>
+
+                <fieldset>
+                    <legend>Учётные данные и аватар</legend>
+                    <div class="form-grid">
+                        <div class="form-field">
+                            <label for="reg-pass">Пароль:</label>
+                            <input type="password" id="reg-pass" name="password" placeholder="Минимум 8 символов" minlength="8" pattern="(?=.*\d)(?=.*[A-Za-z]).{8,}" required>
+                            <span class="field-hint">Не менее 8 символов, латинские буквы и цифры.</span>
+                        </div>
+                        <div class="form-field">
+                            <label for="reg-pass-confirm">Подтверждение пароля:</label>
+                            <input type="password" id="reg-pass-confirm" name="password_confirm" placeholder="Повторите пароль" minlength="8" required>
+                        </div>
+                    </div>
+
+                    <div class="form-field">
+                        <label for="reg-photo">Загрузка фотографии профиля:</label>
+                        <input type="file" id="reg-photo" name="avatar" accept="image/png, image/jpeg, image/webp">
+                    </div>
+
+                    <label class="choice-label">
+                        <input type="checkbox" name="terms" required>
+                        Принимаю пользовательское соглашение и правила учебного портала
+                    </label>
+
+                    <div class="form-actions">
+                        <button type="submit" class="btn btn-primary">Зарегистрироваться</button>
+                        <button type="reset" class="btn btn-secondary">Сбросить форму</button>
+                    </div>
+                </fieldset>
+            </form>
+        </article>
+
+        <section id="students">
+            <h2>Список студентов</h2>
+            <ul class="students-grid">
+                <li>Тоторкулова Айхан Рашидовна</li>
+                <li>Панюков Алексей Юрьевич</li>
+                <li>Игнатова Анастасия Владимировна</li>
+                <li>Тукаева Анастасия Маратовна</li>
+                <li>Сологуб Андрей Александрович</li>
+                <li>Мирзаханян Артём Геннадьевич</li>
+                <li>Мойдунова Арууке Шекербековна</li>
+                <li>Мовзалевская Валентина Валентиновна</li>
+                <li>Москвитин Владимир Русланович</li>
+                <li>Шальнев Георгий Сергеевич</li>
+                <li>Попков Иван Александрович</li>
+                <li>Вдовыдченко Иван Андреевич</li>
+                <li>Путятин Игорь Николаевич</li>
+                <li>Бакандила Изаак Давид Ле Руа</li>
+                <li>Спирянов Илья Вячеславович</li>
+                <li>Тюнин Кирилл Владиславович</li>
+                <li>Дрищёв Кирилл Сергеевич</li>
+                <li>Павлючков Максим Анатольевич</li>
+                <li>Фальчиков Максим Сергеевич</li>
+                <li>Жимаев Максим Юрьевич</li>
+                <li>Захаров Павел Андреевич</li>
+                <li>Стрелков Роман Викторович</li>
+                <li>Рамалданов Рустам Тельманович</li>
+                <li>Трушинский Степан Андреевич</li>
+                <li>Тоев Умар Аюбович</li>
+                <li>Тагиров Эдгар Намикович</li>
+                <li>Магомадов Юсуп Муслимович</li>
+                <li>Сафонов Ярослав Витальевич</li>
+            </ul>
+        </section>
+    </main>
+
+    <aside class="sidebar-right">
+        <h3>Институт</h3>
+        <p>Занятия проходят в корпусах Северо-Кавказского федерального университета (Институт перспективной инженерии).</p>
+    </aside>
+
+    <footer>
+        <p>&copy; 2026 Личный сайт студента СКФУ</p>
+    </footer>
+</body>
+</html>

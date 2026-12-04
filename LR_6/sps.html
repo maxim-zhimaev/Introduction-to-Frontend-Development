@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Сложные программные системы (ИСПС)</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <div class="header-top">
+            <img id="logo" src="imgur/logo.jpg" alt="Логотип сайта" width="64" height="64">
+            <h1>Инженерия сложных программных систем</h1>
+        </div>
+        <nav>
+            <input type="checkbox" id="menu-toggle" class="menu-toggle">
+            <label for="menu-toggle" class="burger">&#9776; Меню</label>
+            <ul class="nav-list">
+                <li><a href="index.html">Главная</a></li>
+                <li><a href="about.html">Обо мне</a></li>
+                <li><a href="friends.html">Мои друзья</a></li>
+                <li><a href="hobbies.html">Увлечения</a></li>
+                <li><a href="group.html">Группа</a></li>
+                <li><a href="sps.html">СПС</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <aside class="sidebar-left">
+        <h3>Разделы СПС</h3>
+        <ul>
+            <li><a href="#telemetry-config">Конфигурация телеметрии</a></li>
+            <li><a href="#telemetry-data">Таблица телеметрии</a></li>
+            <li><a href="#registry">Реестр компонентов</a></li>
+            <li><a href="#interfaces">Матрица интерфейсов</a></li>
+            <li><a href="#arch-review">Замечания по архитектуре</a></li>
+        </ul>
+    </aside>
+
+    <main>
+        <!-- 1. Панель мониторинга телеметрии: форма конфигурирования по макету Figma -->
+        <article id="telemetry-config">
+            <h2>Панель мониторинга телеметрии — параметры сбора данных</h2>
+            <form class="custom-form" action="#" method="post">
+                <fieldset>
+                    <legend>Настройки устройства</legend>
+                    <div class="form-grid">
+                        <div class="form-field">
+                            <label for="device_name">Название устройства:</label>
+                            <input type="text" id="device_name" name="device_name" placeholder="Датчик Т-01 (Корпус А)" minlength="3" required>
+                        </div>
+
+                        <div class="form-field">
+                            <label for="sensor_type">Тип датчика:</label>
+                            <select id="sensor_type" name="sensor_type" required>
+                                <option value="temperature">Температура</option>
+                                <option value="pressure">Давление</option>
+                                <option value="voltage">Напряжение</option>
+                                <option value="vibration">Вибрация</option>
+                            </select>
+                        </div>
+
+                        <div class="form-field">
+                            <label for="poll_interval">Период опроса (мс):</label>
+                            <input type="number" id="poll_interval" name="poll_interval" min="100" max="60000" value="1000" required>
+                        </div>
+
+                        <div class="form-field">
+                            <label for="threshold">Порог срабатывания:</label>
+                            <input type="number" id="threshold" name="threshold" step="0.1" value="80.0" required>
+                        </div>
+
+                        <div class="form-field">
+                            <label for="controller_id">ID контроллера (только чтение):</label>
+                            <input type="text" id="controller_id" name="controller_id" value="RTU-05-AUTO" disabled>
+                        </div>
+                    </div>
+
+                    <fieldset>
+                        <legend>Режим работы</legend>
+                        <div class="choice-group">
+                            <label class="choice-label">
+                                <input type="radio" name="mode" value="normal" checked>
+                                Нормальный
+                            </label>
+                            <label class="choice-label">
+                                <input type="radio" name="mode" value="debug">
+                                Отладочный
+                            </label>
+                            <label class="choice-label">
+                                <input type="radio" name="mode" value="test">
+                                Тестовый
+                            </label>
+                        </div>
+                    </fieldset>
+
+                    <label class="choice-label">
+                        <input type="checkbox" name="logging" checked>
+                        Включить логирование событий
+                    </label>
+
+                    <div class="form-field">
+                        <label for="comment">Комментарий:</label>
+                        <textarea id="comment" name="comment" rows="3" placeholder="Примечания по калибровке или размещению датчика..."></textarea>
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="submit" class="btn btn-primary">Применить настройки</button>
+                        <button type="reset" class="btn btn-secondary">Сбросить</button>
+                    </div>
+                </fieldset>
+            </form>
+        </article>
+
+        <!-- 2. Таблица телеметрии с подсветкой статуса «Тревога» и панелью фильтрации -->
+        <section id="telemetry-data">
+            <h2>Данные телеметрии</h2>
+            <div class="table-toolbar" aria-label="Фильтрация и сортировка телеметрии">
+                <input type="search" placeholder="Поиск по датчику..." aria-label="Поиск по датчику">
+                <select aria-label="Фильтр по статусу">
+                    <option value="all">Статус: Все</option>
+                    <option value="normal">Норма</option>
+                    <option value="alarm">Тревога</option>
+                </select>
+                <select aria-label="Сортировка записей">
+                    <option value="time-asc">Сортировка: Время ▲</option>
+                    <option value="val-desc">Сортировка: Значение ▼</option>
+                </select>
+            </div>
+
+            <div class="table-wrap">
+                <table class="data-table">
+                    <caption>Журнал показаний датчиков в реальном времени</caption>
+                    <thead>
+                        <tr>
+                            <th scope="col"><button type="button" class="sort-btn">Время &#8597;</button></th>
+                            <th scope="col"><button type="button" class="sort-btn">Датчик &#8597;</button></th>
+                            <th scope="col"><button type="button" class="sort-btn">Значение &#8597;</button></th>
+                            <th scope="col">Ед. изм.</th>
+                            <th scope="col">Статус</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>10:00:01</td>
+                            <td>Температура</td>
+                            <td>45.2</td>
+                            <td>&deg;C</td>
+                            <td><span class="status-badge status-normal">Норма</span></td>
+                        </tr>
+                        <tr>
+                            <td>10:00:02</td>
+                            <td>Давление</td>
+                            <td>101.3</td>
+                            <td>кПа</td>
+                            <td><span class="status-badge status-normal">Норма</span></td>
+                        </tr>
+                        <tr>
+                            <td>10:00:03</td>
+                            <td>Напряжение</td>
+                            <td>3.28</td>
+                            <td>В</td>
+                            <td><span class="status-badge status-normal">Норма</span></td>
+                        </tr>
+                        <tr class="row-alarm">
+                            <td>10:00:04</td>
+                            <td>Температура</td>
+                            <td>87.5</td>
+                            <td>&deg;C</td>
+                            <td><span class="status-badge status-alarm">Тревога</span></td>
+                        </tr>
+                        <tr>
+                            <td>10:00:05</td>
+                            <td>Вибрация</td>
+                            <td>0.02</td>
+                            <td>g</td>
+                            <td><span class="status-badge status-normal">Норма</span></td>
+                        </tr>
+                    </tbody>
+                    <tfoot>
+                        <tr>
+                            <td colspan="3">Всего записей телеметрии: 5</td>
+                            <td colspan="2">Тревожных событий: 1</td>
+                        </tr>
+                    </tfoot>
+                </table>
+            </div>
+        </section>
+
+        <!-- 3. Реестр компонентов и архитектурных слоёв (группировка tbody + rowspan/colspan) -->
+        <article id="registry">
+            <h2>Архитектурные слои и реестр компонентов СПС</h2>
+            <div class="table-wrap">
+                <table class="data-table">
+                    <caption>Реестр подсистем и технологический стек</caption>
+                    <thead>
+                        <tr>
+                            <th scope="col">Архитектурный слой</th>
+                            <th scope="col">Компонент</th>
+                            <th scope="col">Назначение</th>
+                            <th scope="col">Технологии</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="group-row">
+                            <th colspan="4" scope="colgroup">Пользовательский и прикладной контур</th>
+                        </tr>
+                        <tr>
+                            <th scope="row" rowspan="2">Клиентский слой</th>
+                            <td>Веб-панель оператора</td>
+                            <td>Отображение телеметрии и управление уставками</td>
+                            <td>HTML5, CSS3, JavaScript</td>
+                        </tr>
+                        <tr>
+                            <td>Модуль отчётности</td>
+                            <td>Выгрузка журналов аварий и сводок</td>
+                            <td>REST API, PDF/CSV Export</td>
+                        </tr>
+                        <tr>
+                            <th scope="row" rowspan="2">Серверная логика</th>
+                            <td>Шлюз API Gateway</td>
+                            <td>Маршрутизация запросов и авторизация</td>
+                            <td>Nginx, JWT, TLS</td>
+                        </tr>
+                        <tr>
+                            <td>Сервис обработки событий</td>
+                            <td>Анализ порогов и генерация тревог</td>
+                            <td>Python, FastAPI, Kafka</td>
+                        </tr>
+                    </tbody>
+                    <tbody>
+                        <tr class="group-row">
+                            <th colspan="4" scope="colgroup">Хранение и инфраструктура</th>
+                        </tr>
+                        <tr>
+                            <th scope="row">Слой данных</th>
+                            <td>Хранилище телеметрии</td>
+                            <td>Временные ряды датчиков и кэш состояний</td>
+                            <td>PostgreSQL, Redis</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">Инфраструктура</th>
+                            <td>Контейнерная среда</td>
+                            <td>Сборка, оркестрация и контроль версий</td>
+                            <td>Docker, Linux, Git</td>
+                        </tr>
+                    </tbody>
+                    <tfoot>
+                        <tr>
+                            <td colspan="3">Итого учтённых компонентов в реестре:</td>
+                            <td>6 модулей</td>
+                        </tr>
+                    </tfoot>
+                </table>
+            </div>
+        </article>
+
+        <!-- 4. Матрица интерфейсов -->
+        <section id="interfaces">
+            <h2>Матрица интерфейсов взаимодействия</h2>
+            <div class="table-wrap">
+                <table class="data-table">
+                    <caption>Протоколы обмена между компонентами системы</caption>
+                    <thead>
+                        <tr>
+                            <th scope="col">Источник &rarr; Приёмник</th>
+                            <th scope="col">Протокол</th>
+                            <th scope="col">Формат</th>
+                            <th scope="col">Назначение</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <th scope="row">Клиент &rarr; API Gateway</th>
+                            <td>HTTPS / REST</td>
+                            <td>JSON</td>
+                            <td>Передача конфигурации и чтение реестра</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">Сервер &rarr; Клиент</th>
+                            <td>WebSocket</td>
+                            <td>JSON Stream</td>
+                            <td>Потоковая доставка показаний датчиков</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">Датчики &rarr; Брокер</th>
+                            <td>MQTT</td>
+                            <td>Binary / JSON</td>
+                            <td>Сбор телеметрии с контроллеров</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- 5. Форма отправки замечаний по архитектуре -->
+        <article id="arch-review">
+            <h2>Замечания и предложения по архитектуре СПС</h2>
+            <form class="custom-form" action="#" method="post">
+                <fieldset>
+                    <legend>Карточка архитектурного замечания</legend>
+                    <div class="form-grid">
+                        <div class="form-field">
+                            <label for="rev-author">Инженер / автор:</label>
+                            <input type="text" id="rev-author" name="rev_author" placeholder="Жимаев М.Ю." required>
+                        </div>
+                        <div class="form-field">
+                            <label for="rev-component">Затронутый слой:</label>
+                            <select id="rev-component" name="rev_component" required>
+                                <option value="client">Клиентский слой</option>
+                                <option value="backend">Серверная логика</option>
+                                <option value="data">Слой данных</option>
+                                <option value="infra">Инфраструктура</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-field">
+                        <label for="rev-text">Описание замечания:</label>
+                        <textarea id="rev-text" name="rev_text" rows="3" minlength="10" placeholder="Укажите выявленный риск или предложение по улучшению..." required></textarea>
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="submit" class="btn btn-primary">Зафиксировать замечание</button>
+                    </div>
+                </fieldset>
+            </form>
+        </article>
+    </main>
+
+    <aside class="sidebar-right">
+        <h3>Примечание</h3>
+        <blockquote>
+            «Семантические таблицы и валидируемые формы формируют надёжный интерфейс управления и мониторинга сложной программной системы.»
+        </blockquote>
+    </aside>
+
+    <footer>
+        <p>&copy; 2026 Личный сайт студента СКФУ · Профиль ИСПС</p>
+    </footer>
+</body>
+</html>

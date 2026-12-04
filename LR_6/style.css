@@ -1,0 +1,747 @@
+/* Подключаем шрифт Google Fonts для заголовков */
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@600&display=swap');
+
+/* ===== 1. Блочная модель и CSS-переменные (светлая тема) ===== */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+:root {
+    --bg-color: #f2f4f7;
+    --text-color: #2d3436;
+    --muted-text: #4b5563;
+    --heading-h2: #1f2937;
+    --heading-h3: #334155;
+    --dark-bg: #24292f;
+    --nav-bg: #32383f;
+    --accent-color: #2563eb;
+    --accent-hover: #1d4ed8;
+    --focus-ring: rgba(37, 99, 235, 0.22);
+    --border-color: #d8dee4;
+    --input-border: #cbd5e1;
+    --input-hover: #64748b;
+    --input-bg: #ffffff;
+    --disabled-bg: #e5e7eb;
+    --disabled-text: #6b7280;
+    --card-bg: #ffffff;
+    --section-bg: #fafbfc;
+    --article-bg: #f6f8fa;
+    --sidebar-bg: #f0f4f8;
+    --sidebar-border: #cbd5e1;
+    --highlight-bg: #fef3c7;
+    --important-color: #b91c1c;
+    --ok-bg: #dcfce7;
+    --ok-text: #166534;
+    --alarm-row-bg: #fee2e2;
+    --alarm-row-border: #fca5a5;
+    --alarm-text: #7f1d1d;
+    --alarm-badge-bg: #dc2626;
+    --gap: 0.75rem;
+}
+
+@media (prefers-color-scheme: dark) {
+    :root {
+        --bg-color: #0d1117;
+        --text-color: #e6edf3;
+        --muted-text: #9da7b3;
+        --heading-h2: #f0f6fc;
+        --heading-h3: #c9d1d9;
+        --dark-bg: #161b22;
+        --nav-bg: #21262d;
+        --accent-color: #58a6ff;
+        --accent-hover: #388bfd;
+        --focus-ring: rgba(88, 166, 255, 0.28);
+        --border-color: #30363d;
+        --input-border: #3d444d;
+        --input-hover: #6e7681;
+        --input-bg: #0d1117;
+        --disabled-bg: #21262d;
+        --disabled-text: #8b949e;
+        --card-bg: #161b22;
+        --section-bg: #1c2128;
+        --article-bg: #21262d;
+        --sidebar-bg: #161b22;
+        --sidebar-border: #30363d;
+        --highlight-bg: #4d3800;
+        --important-color: #ff7b72;
+        --ok-bg: #132f1e;
+        --ok-text: #7ee787;
+        --alarm-row-bg: #3b171b;
+        --alarm-row-border: #f85149;
+        --alarm-text: #ffdcd7;
+        --alarm-badge-bg: #da3633;
+    }
+}
+
+/* ===== 2. Базовые стили — MOBILE FIRST (< 768px) ===== */
+html {
+    font-size: 14px;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    font-family: Arial, sans-serif;
+    font-size: 1rem;
+    color: var(--text-color);
+    background-color: var(--bg-color);
+
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto 1fr auto auto;
+    grid-template-areas:
+        "header"
+        "main"
+        "left"
+        "footer";
+    gap: var(--gap);
+}
+
+/* ===== 3. Шапка и CSS-бургер-меню (:checked) ===== */
+header {
+    grid-area: header;
+    background-color: var(--dark-bg);
+    color: #ffffff;
+    padding: 1rem;
+    border-bottom: 3px solid var(--accent-color);
+}
+
+.header-top {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin-bottom: 0.75rem;
+}
+
+#logo {
+    width: 48px;
+    height: 48px;
+    border: 2px solid #9ca3af;
+    border-radius: 6px;
+    flex-shrink: 0;
+}
+
+nav {
+    background-color: var(--nav-bg);
+    padding: 0.5rem 0.75rem;
+    border: 1px solid #424a53;
+}
+
+.menu-toggle { display: none; }
+
+.burger {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    width: 100%;
+    padding: 0.5rem 0.75rem;
+    color: #f3f4f6;
+    font-weight: bold;
+    cursor: pointer;
+    user-select: none;
+    border: 1px solid #424a53;
+    background-color: var(--dark-bg);
+}
+
+.nav-list {
+    display: none;
+    flex-direction: column;
+    gap: 0.4rem;
+    list-style: none;
+    margin: 0.5rem 0 0;
+    padding: 0;
+}
+
+.menu-toggle:checked ~ .nav-list { display: flex; }
+
+.nav-list a {
+    display: block;
+    padding: 0.5rem 0.75rem;
+    text-align: center;
+    color: #f3f4f6;
+    text-decoration: none;
+    border: 1px solid #424a53;
+}
+
+.nav-list a:visited { color: #d1d5db; }
+.nav-list a:hover   { color: #ffffff; background-color: var(--accent-color); text-decoration: underline; }
+.nav-list a:active  { background-color: var(--accent-hover); }
+
+/* ===== 4. Основные зоны страницы ===== */
+main {
+    grid-area: main;
+    min-width: 0;
+    width: calc(100% - 1.5rem);
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    padding: 1rem;
+    background-color: var(--card-bg);
+    border: 1px solid var(--border-color);
+}
+
+.sidebar-left,
+.sidebar-right {
+    min-width: 0;
+    padding: 1rem;
+    background-color: var(--sidebar-bg);
+    border: 1px solid var(--sidebar-border);
+    align-self: start;
+    font-size: 0.95rem;
+    overflow-wrap: break-word;
+}
+
+.sidebar-left {
+    grid-area: left;
+    width: calc(100% - 1.5rem);
+    margin: 0 auto;
+}
+
+.sidebar-right {
+    grid-area: right;
+    display: none;
+}
+
+.sidebar-left p,
+.sidebar-right p { text-align: left; line-height: 1.45; }
+
+.sidebar-left ul,
+.sidebar-right ul { padding-left: 1.15rem; margin: 0; }
+
+section {
+    padding: 0.9rem;
+    background-color: var(--section-bg);
+    border: 1px solid var(--border-color);
+}
+
+article {
+    padding: 0.9rem;
+    background-color: var(--article-bg);
+    border: 1px solid var(--border-color);
+    border-left: 3px solid var(--accent-color);
+}
+
+footer {
+    grid-area: footer;
+    padding: 1rem;
+    background-color: var(--dark-bg);
+    color: #d0d7de;
+    border-top: 3px solid var(--accent-color);
+    text-align: center;
+}
+
+/* ===== 5. Типографика и общие элементы ===== */
+h1, h2, h3, h4, h5, h6 {
+    font-family: 'Montserrat', Arial, sans-serif;
+    margin-top: 0;
+}
+
+h1 { font-size: 1.35rem; color: #ffffff; margin-bottom: 0; }
+h2 { font-size: 1.25rem; color: var(--heading-h2); margin-bottom: 0.65rem; }
+h3 { font-size: 1.05rem; color: var(--heading-h3); margin-bottom: 0.5rem; }
+
+p { text-align: left; line-height: 1.5; margin: 0 0 0.6rem; }
+footer p { text-align: center; margin: 0; }
+
+a { color: var(--accent-color); text-decoration: none; }
+a:visited { color: #6366f1; }
+a:hover   { text-decoration: underline; }
+
+ul { list-style-type: square; padding-left: 1.25rem; }
+
+blockquote {
+    font-style: italic;
+    color: var(--muted-text);
+    padding: 0.75rem 1rem;
+    margin: 0.75rem 0 0;
+    background-color: var(--card-bg);
+    border: 1px solid var(--border-color);
+    border-left: 3px solid var(--accent-color);
+}
+
+.important { color: var(--important-color); font-weight: bold; }
+.highlight { background-color: var(--highlight-bg); padding: 0.08rem 0.3rem; }
+
+img { max-width: 100%; height: auto; display: block; }
+
+/* ===== 6. Раскладки (Flexbox + Grid) ===== */
+.flex-row { display: flex; flex-direction: column; gap: 1rem; }
+.priority-card { order: -1; }
+
+.about-grid { display: grid; grid-template-columns: 1fr; gap: 1rem; align-items: start; }
+.about-grid figure { margin: 0; }
+.about-grid figcaption { margin-top: 0.5rem; font-size: 0.9rem; color: var(--muted-text); }
+
+.friends-flex { display: flex; flex-direction: column; gap: 0.9rem; list-style: none; padding: 0; margin: 0; }
+.friend-card, .card {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    padding: 0.9rem;
+    background-color: var(--card-bg);
+    border: 1px solid var(--border-color);
+    border-top: 3px solid var(--accent-color);
+}
+.friend-card__head { display: flex; align-items: center; gap: 0.65rem; }
+
+.cards-grid { display: grid; grid-template-columns: 1fr; gap: 0.9rem; }
+
+.students-grid { display: grid; grid-template-columns: 1fr; gap: 0.6rem; list-style: none; padding: 0; margin: 0; }
+.students-grid li { padding: 0.65rem 0.75rem; background-color: var(--card-bg); border: 1px solid var(--border-color); font-size: 0.95rem; }
+
+.arch-flow { display: flex; flex-direction: column; align-items: stretch; gap: 0.5rem; margin-top: 0.75rem; }
+.arch-node { padding: 0.65rem 0.85rem; text-align: center; font-weight: bold; background-color: var(--card-bg); border: 1px solid var(--accent-color); border-radius: 4px; }
+.arch-arrow { text-align: center; font-weight: bold; color: var(--accent-color); }
+
+/* ===== 7. Кастомная стилизация HTML-форм и состояний (:hover, :focus, :disabled, :invalid) ===== */
+.custom-form {
+    display: flex;
+    flex-direction: column;
+    gap: 0.85rem;
+}
+
+.custom-form fieldset {
+    border: 1px solid var(--input-border);
+    border-radius: 4px;
+    padding: 1rem;
+    margin: 0;
+    background-color: var(--card-bg);
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+
+.custom-form legend {
+    font-family: 'Montserrat', Arial, sans-serif;
+    font-weight: 600;
+    font-size: 0.95rem;
+    color: var(--heading-h3);
+    padding: 0 0.45rem;
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 0.75rem;
+}
+
+.form-field {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+}
+
+.form-field label {
+    font-size: 0.9rem;
+    font-weight: bold;
+    color: var(--heading-h3);
+}
+
+.form-inline {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.65rem;
+    align-items: center;
+}
+
+.form-inline input[type="email"] {
+    flex: 1 1 220px;
+}
+
+/* Базовые текстовые поля, select, textarea */
+.custom-form input[type="text"],
+.custom-form input[type="email"],
+.custom-form input[type="password"],
+.custom-form input[type="number"],
+.custom-form input[type="date"],
+.custom-form input[type="search"],
+.custom-form select,
+.custom-form textarea,
+.table-toolbar input,
+.table-toolbar select {
+    width: 100%;
+    padding: 0.55rem 0.75rem;
+    font-family: inherit;
+    font-size: 0.95rem;
+    color: var(--text-color);
+    background-color: var(--input-bg);
+    border: 1.5px solid var(--input-border);
+    border-radius: 4px;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
+}
+
+/* Кастомная стрелка для выпадающего списка select */
+.custom-form select,
+.table-toolbar select {
+    appearance: none;
+    padding-right: 2rem;
+    background-image: linear-gradient(45deg, transparent 50%, var(--muted-text) 50%),
+                      linear-gradient(135deg, var(--muted-text) 50%, transparent 50%);
+    background-position: calc(100% - 14px) 50%, calc(100% - 9px) 50%;
+    background-size: 5px 5px, 5px 5px;
+    background-repeat: no-repeat;
+    cursor: pointer;
+}
+
+/* Состояние :hover */
+.custom-form input:not(:disabled):hover,
+.custom-form select:not(:disabled):hover,
+.custom-form textarea:not(:disabled):hover,
+.table-toolbar input:hover,
+.table-toolbar select:hover {
+    border-color: var(--input-hover);
+}
+
+/* Состояние :focus */
+.custom-form input:focus,
+.custom-form select:focus,
+.custom-form textarea:focus,
+.table-toolbar input:focus,
+.table-toolbar select:focus {
+    outline: none;
+    border-color: var(--accent-color);
+    box-shadow: 0 0 0 3px var(--focus-ring);
+}
+
+/* Состояние :disabled */
+.custom-form input:disabled,
+.custom-form select:disabled,
+.custom-form textarea:disabled {
+    background-color: var(--disabled-bg);
+    color: var(--disabled-text);
+    border-color: var(--border-color);
+    cursor: not-allowed;
+}
+
+/* Подсветка невалидных данных (только если пользователь начал ввод) */
+.custom-form input:invalid:not(:placeholder-shown):not(:focus) {
+    border-color: var(--alarm-badge-bg);
+}
+
+/* Кастомная загрузка файла */
+.custom-form input[type="file"] {
+    width: 100%;
+    padding: 0.4rem;
+    font-size: 0.9rem;
+    color: var(--text-color);
+    background-color: var(--input-bg);
+    border: 1.5px dashed var(--input-border);
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+.custom-form input[type="file"]::file-selector-button {
+    padding: 0.4rem 0.75rem;
+    margin-right: 0.75rem;
+    border: 1px solid var(--accent-color);
+    border-radius: 4px;
+    background-color: var(--accent-color);
+    color: #ffffff;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+/* Кастомные radio и checkbox (полностью заменяем стандартные браузерные) */
+.choice-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+
+.choice-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    font-weight: normal;
+    cursor: pointer;
+    user-select: none;
+}
+
+.choice-label input[type="radio"],
+.choice-label input[type="checkbox"] {
+    appearance: none;
+    width: 18px;
+    height: 18px;
+    margin: 0;
+    border: 2px solid var(--input-hover);
+    background-color: var(--input-bg);
+    display: inline-grid;
+    place-content: center;
+    flex-shrink: 0;
+    cursor: pointer;
+    transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.choice-label input[type="radio"] {
+    border-radius: 50%;
+}
+
+.choice-label input[type="radio"]::before {
+    content: "";
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    transform: scale(0);
+    background-color: var(--accent-color);
+    transition: transform 0.12s ease;
+}
+
+.choice-label input[type="radio"]:checked {
+    border-color: var(--accent-color);
+}
+
+.choice-label input[type="radio"]:checked::before {
+    transform: scale(1);
+}
+
+.choice-label input[type="checkbox"] {
+    border-radius: 4px;
+}
+
+.choice-label input[type="checkbox"]::before {
+    content: "";
+    width: 10px;
+    height: 6px;
+    border-left: 2px solid #ffffff;
+    border-bottom: 2px solid #ffffff;
+    transform: rotate(-45deg) scale(0);
+    margin-bottom: 2px;
+    transition: transform 0.12s ease;
+}
+
+.choice-label input[type="checkbox"]:checked {
+    background-color: var(--accent-color);
+    border-color: var(--accent-color);
+}
+
+.choice-label input[type="checkbox"]:checked::before {
+    transform: rotate(-45deg) scale(1);
+}
+
+/* Кнопки форм */
+.form-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.65rem;
+}
+
+.btn {
+    padding: 0.6rem 1.15rem;
+    font-size: 0.95rem;
+    font-weight: bold;
+    border-radius: 4px;
+    cursor: pointer;
+    border: 1.5px solid transparent;
+    transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.btn-primary {
+    background-color: var(--accent-color);
+    color: #ffffff;
+}
+
+.btn-primary:hover { background-color: var(--accent-hover); }
+
+.btn-secondary {
+    background-color: var(--card-bg);
+    color: var(--text-color);
+    border-color: var(--input-border);
+}
+
+.btn-secondary:hover { border-color: var(--input-hover); }
+
+.field-hint {
+    font-size: 0.82rem;
+    color: var(--muted-text);
+}
+
+/* ===== 8. Семантические таблицы, статусы телеметрии и панель фильтрации ===== */
+.table-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    margin-bottom: 0.75rem;
+}
+
+.table-toolbar input[type="search"] { flex: 1 1 180px; }
+.table-toolbar select { flex: 1 1 150px; }
+
+.table-wrap {
+    width: 100%;
+    overflow-x: auto;
+    margin: 0.5rem 0;
+}
+
+.data-table {
+    width: 100%;
+    border-collapse: collapse;
+    background-color: var(--card-bg);
+    font-size: 0.95rem;
+}
+
+.data-table caption {
+    caption-side: top;
+    text-align: left;
+    font-weight: bold;
+    color: var(--heading-h3);
+    margin-bottom: 0.5rem;
+}
+
+.data-table th,
+.data-table td {
+    border: 1px solid var(--border-color);
+    padding: 0.55rem 0.7rem;
+    text-align: left;
+    vertical-align: middle;
+}
+
+.data-table thead th {
+    background-color: var(--dark-bg);
+    color: #ffffff;
+    white-space: nowrap;
+}
+
+.data-table tbody tr:nth-child(even) {
+    background-color: var(--article-bg);
+}
+
+.data-table tbody tr:hover {
+    background-color: var(--sidebar-bg);
+}
+
+.data-table tfoot td,
+.data-table tfoot th {
+    background-color: var(--sidebar-bg);
+    font-weight: bold;
+    border-top: 2px solid var(--accent-color);
+}
+
+.group-row th {
+    background-color: var(--sidebar-bg);
+    color: var(--heading-h2);
+    font-weight: bold;
+    text-align: left;
+}
+
+/* Кнопка-индикатор сортировки в шапке таблицы (статическая заготовка) */
+.sort-btn {
+    background: none;
+    border: none;
+    color: inherit;
+    font: inherit;
+    font-weight: bold;
+    padding: 0;
+    cursor: pointer;
+}
+
+/* Статусы телеметрии */
+.status-badge {
+    display: inline-block;
+    padding: 0.2rem 0.65rem;
+    border-radius: 999px;
+    font-size: 0.85rem;
+    font-weight: bold;
+}
+
+.status-normal {
+    background-color: var(--ok-bg);
+    color: var(--ok-text);
+}
+
+.status-alarm {
+    background-color: var(--alarm-badge-bg);
+    color: #ffffff;
+}
+
+.data-table tbody tr.row-alarm,
+.data-table tbody tr.row-alarm:hover {
+    background-color: var(--alarm-row-bg);
+    color: var(--alarm-text);
+    font-weight: bold;
+}
+
+.data-table tbody tr.row-alarm td:first-child {
+    border-left: 4px solid var(--alarm-badge-bg);
+}
+
+/* ===== 9. ПЛАНШЕТЫ (768px — 1023px) ===== */
+@media screen and (min-width: 768px) {
+    :root { --gap: 1rem; }
+    html { font-size: 15px; }
+
+    body {
+        grid-template-columns: 210px minmax(0, 1fr);
+        grid-template-rows: auto 1fr auto auto;
+        grid-template-areas:
+            "header header"
+            "left   main"
+            "right  right"
+            "footer footer";
+    }
+
+    header { padding: 1.25rem 1.5rem; }
+    #logo { width: 56px; height: 56px; }
+    h1 { font-size: 1.6rem; }
+    h2 { font-size: 1.35rem; }
+    p { text-align: justify; }
+    .card p { text-align: left; }
+
+    .sidebar-left { width: auto; margin: 0 0 0 var(--gap); }
+    main { width: auto; margin: 0 var(--gap) 0 0; padding: 1.25rem; }
+    .sidebar-right { display: block; width: auto; margin: 0 var(--gap); }
+
+    .flex-row { flex-direction: row; flex-wrap: wrap; }
+    .flex-row > * { flex: 1 1 45%; }
+
+    .form-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+
+    .about-grid { grid-template-columns: 220px minmax(0, 1fr); gap: 1.25rem; }
+    .friends-flex { flex-direction: row; flex-wrap: wrap; }
+    .friend-card { flex: 1 1 45%; }
+
+    .cards-grid { grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); }
+    .students-grid { grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); }
+
+    .arch-flow { flex-direction: row; align-items: center; flex-wrap: wrap; }
+    .arch-node { flex: 1 1 140px; }
+}
+
+/* ===== 10. ДЕСКТОПЫ (>= 1024px) ===== */
+@media screen and (min-width: 1024px) {
+    :root { --gap: 1.25rem; }
+    html { font-size: 16px; }
+
+    body {
+        grid-template-columns: 250px minmax(0, 1fr) 250px;
+        grid-template-rows: auto 1fr auto;
+        grid-template-areas:
+            "header header header"
+            "left   main   right"
+            "footer footer footer";
+    }
+
+    header { padding: 1.25rem 2rem; }
+    #logo { width: 64px; height: 64px; }
+    h1 { font-size: 1.8rem; }
+    h2 { font-size: 1.4rem; }
+
+    .burger { display: none; }
+    .nav-list {
+        display: flex;
+        flex-direction: row;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 0.75rem;
+        margin: 0;
+    }
+    .nav-list a { border: none; padding: 0.4rem 0.8rem; }
+
+    main { margin: 0; padding: 1.5rem; }
+    .sidebar-right { margin: 0 var(--gap) 0 0; }
+    .priority-card { order: 0; }
+    .friend-card { flex: 1 1 28%; }
+}

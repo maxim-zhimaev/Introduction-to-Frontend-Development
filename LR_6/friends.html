@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Мои друзья</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <div class="header-top">
+            <img id="logo" src="imgur/logo.jpg" alt="Логотип сайта" width="64" height="64">
+            <h1>Мои друзья</h1>
+        </div>
+        <nav>
+            <input type="checkbox" id="menu-toggle" class="menu-toggle">
+            <label for="menu-toggle" class="burger">&#9776; Меню</label>
+            <ul class="nav-list">
+                <li><a href="index.html">Главная</a></li>
+                <li><a href="about.html">Обо мне</a></li>
+                <li><a href="friends.html">Мои друзья</a></li>
+                <li><a href="hobbies.html">Увлечения</a></li>
+                <li><a href="group.html">Группа</a></li>
+                <li><a href="sps.html">СПС</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <aside class="sidebar-left">
+        <h3>Раздел</h3>
+        <p>Карточки друзей и структурированный справочник их контактов.</p>
+    </aside>
+
+    <main>
+        <section>
+            <h2>Вступление</h2>
+            <p>В этом разделе собраны сведения о моих друзьях. Мы проводим время вместе и разделяем общие <a href="hobbies.html">увлечения</a>.</p>
+        </section>
+
+        <article>
+            <h2>Близкие друзья и их увлечения</h2>
+            <ul class="friends-flex">
+                <li class="friend-card">
+                    <div class="friend-card__head">
+                        <img src="imgur/savchukeliy_icon.jpg" alt="Аватарка Лёшки" width="50" height="50">
+                        <strong>Лёшка</strong>
+                    </div>
+                    <p><em>Интересы:</em> Макдональдс.</p>
+                </li>
+                <li class="friend-card">
+                    <div class="friend-card__head">
+                        <img src="imgur/artem_icon.jpg" alt="Аватарка Вовчика" width="50" height="50">
+                        <strong>Вовчик</strong>
+                    </div>
+                    <p><em>Интересы:</em> Делать лабы.</p>
+                </li>
+                <li class="friend-card">
+                    <div class="friend-card__head">
+                        <img src="imgur/kerell_icon.jpg" alt="Аватарка Игорька" width="50" height="50">
+                        <strong>Игорёк</strong>
+                    </div>
+                    <p><em>Интересы:</em> Киберспорт, диванный спорт.</p>
+                </li>
+            </ul>
+        </article>
+
+        <!-- Таблица контактов друзей -->
+        <section>
+            <h2>Контакты друзей</h2>
+            <div class="table-wrap">
+                <table class="data-table">
+                    <caption>Контактные данные друзей</caption>
+                    <thead>
+                        <tr>
+                            <th scope="col">Имя</th>
+                            <th scope="col">Телефон</th>
+                            <th scope="col">Email</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <th scope="row">Лёшка</th>
+                            <td><a href="tel:+79280001122">+7 (928) 000-11-22</a></td>
+                            <td><a href="mailto:leshka@example.ru">leshka@example.ru</a></td>
+                        </tr>
+                        <tr>
+                            <th scope="row">Вовчик</th>
+                            <td><a href="tel:+79280003344">+7 (928) 000-33-44</a></td>
+                            <td><a href="mailto:vovchik@example.ru">vovchik@example.ru</a></td>
+                        </tr>
+                        <tr>
+                            <th scope="row">Игорёк</th>
+                            <td><a href="tel:+79280005566">+7 (928) 000-55-66</a></td>
+                            <td><a href="mailto:igorek@example.ru">igorek@example.ru</a></td>
+                        </tr>
+                    </tbody>
+                    <tfoot>
+                        <tr>
+                            <td colspan="2">Всего контактов в списке:</td>
+                            <td>3</td>
+                        </tr>
+                    </tfoot>
+                </table>
+            </div>
+        </section>
+    </main>
+
+    <aside class="sidebar-right">
+        <h3>Факт о дружбе</h3>
+        <p>Совместная игра в компьютерные игры отлично развивает командную работу!</p>
+    </aside>
+
+    <footer>
+        <p>&copy; 2026 Личный сайт студента СКФУ</p>
+    </footer>
+</body>
+</html>

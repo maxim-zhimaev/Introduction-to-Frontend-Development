@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Обо мне</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <div class="header-top">
+            <img id="logo" src="imgur/logo.jpg" alt="Логотип сайта" width="64" height="64">
+            <h1>Информация обо мне</h1>
+        </div>
+        <nav>
+            <input type="checkbox" id="menu-toggle" class="menu-toggle">
+            <label for="menu-toggle" class="burger">&#9776; Меню</label>
+            <ul class="nav-list">
+                <li><a href="index.html">Главная</a></li>
+                <li><a href="about.html">Обо мне</a></li>
+                <li><a href="friends.html">Мои друзья</a></li>
+                <li><a href="hobbies.html">Увлечения</a></li>
+                <li><a href="group.html">Группа</a></li>
+                <li><a href="sps.html">СПС</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <aside class="sidebar-left">
+        <h3>Навигация</h3>
+        <ul>
+            <li><a href="#bio">Биография</a></li>
+            <li><a href="#skills">Таблица навыков</a></li>
+        </ul>
+    </aside>
+
+    <main>
+        <article id="bio">
+            <h2>Биография</h2>
+            <div class="about-grid">
+                <figure>
+                    <img src="imgur/my_photo.jpg" alt="Моя личная фотография за компьютером" width="260" height="260">
+                    <figcaption>Студент группы ПИЖ-б-о-26-2 Жимаев Максим</figcaption>
+                </figure>
+                <div>
+                    <p>Я студент Северо-Кавказского федерального университета. Моя <a href="group.html">учебная группа</a> изучает современные направления в разработке программного обеспечения.</p>
+                    <p>Увлекаюсь компьютерами и программированием. Мне интересно разбираться в том, как устроены программы, писать код и выполнять математические вычисления.</p>
+                </div>
+            </div>
+        </article>
+
+        <section id="skills">
+            <h2>Мои навыки</h2>
+            <div class="table-toolbar" aria-label="Фильтрация и сортировка таблицы навыков">
+                <input type="search" placeholder="Поиск навыка..." aria-label="Поиск навыка">
+                <select aria-label="Фильтр по уровню">
+                    <option value="all">Уровень: Все</option>
+                    <option value="high">Уверенный</option>
+                    <option value="mid">Средний</option>
+                    <option value="base">Базовый</option>
+                </select>
+            </div>
+
+            <div class="table-wrap">
+                <table class="data-table">
+                    <caption>Матрица технических навыков студента</caption>
+                    <thead>
+                        <tr>
+                            <th scope="col"><button type="button" class="sort-btn">Навык &#8597;</button></th>
+                            <th scope="col"><button type="button" class="sort-btn">Уровень &#8597;</button></th>
+                            <th scope="col"><button type="button" class="sort-btn">Год освоения &#8597;</button></th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <th scope="row">HTML5 (семантика, формы, таблицы)</th>
+                            <td>Уверенный</td>
+                            <td>2026</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">CSS3 (Flexbox, Grid, адаптивность)</th>
+                            <td>Уверенный</td>
+                            <td>2026</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">Python 3 (алгоритмы, тесты)</th>
+                            <td>Уверенный</td>
+                            <td>2025</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">Git / GitFlic / GitHub</th>
+                            <td>Средний</td>
+                            <td>2025</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">Figma (анализ слоёв и Inspect)</th>
+                            <td>Базовый</td>
+                            <td>2026</td>
+                        </tr>
+                    </tbody>
+                    <tfoot>
+                        <tr>
+                            <td colspan="2">Всего ключевых навыков:</td>
+                            <td>5</td>
+                        </tr>
+                    </tfoot>
+                </table>
+            </div>
+        </section>
+    </main>
+
+    <aside class="sidebar-right">
+        <h3>Мой код</h3>
+        <p>Мои репозитории и проекты можно найти здесь: <a href="https://github.com/maxim-zhimaev?tab=repositories" target="_blank" rel="noopener noreferrer">GitHub профиль</a>.</p>
+    </aside>
+
+    <footer>
+        <p>&copy; 2026 Личный сайт студента СКФУ</p>
+    </footer>
+</body>
+</html>
