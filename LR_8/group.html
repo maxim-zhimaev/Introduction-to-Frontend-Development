@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Моя группа</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <div class="header-top">
+            <div class="header-brand">
+                <img id="logo" src="imgur/logo.jpg" alt="Логотип сайта" width="60" height="60">
+                <h1>Группа ПИЖ-б-о-26-2</h1>
+            </div>
+            <button id="theme-toggle" class="btn btn-theme" type="button">Тёмная тема</button>
+        </div>
+        <nav>
+            <input type="checkbox" id="menu-toggle" class="menu-toggle">
+            <label for="menu-toggle" class="burger"><span class="burger-icon">&#9776;</span> Меню</label>
+            <ul class="nav-list">
+                <li><a href="index.html">Главная</a></li>
+                <li><a href="about.html">Обо мне</a></li>
+                <li><a href="friends.html">Мои друзья</a></li>
+                <li><a href="hobbies.html">Увлечения</a></li>
+                <li><a href="group.html" class="active">Группа</a></li>
+                <li><a href="sps.html">СПС</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <aside class="sidebar-left">
+        <h3>О группе</h3>
+        <img src="imgur/group_emblem.jpg" alt="Эмблема группы" width="180" height="180">
+        <p>Направление: Инженерия сложных программных систем (28 студентов).</p>
+    </aside>
+
+    <main>
+        <section id="schedule" class="reveal">
+            <h2>Расписание занятий</h2>
+            <button id="toggle-schedule" class="btn btn-primary" type="button">Скрыть расписание</button>
+
+            <div id="schedule-wrap" class="table-wrap">
+                <table class="data-table">
+                    <caption>Расписание учебных занятий группы ПИЖ-б-о-26-2</caption>
+                    <thead><tr><th scope="col">День</th><th scope="col">Время</th><th scope="col">Предмет</th><th scope="col">Подгруппа</th></tr></thead>
+                    <tbody>
+                        <tr><th scope="row" rowspan="2">Понедельник</th><td>09:00 – 10:35</td><td>Введение во frontend-разработку (Лекция)</td><td>Вся группа</td></tr>
+                        <tr><td>10:45 – 12:20</td><td>Введение во frontend-разработку (Лаб.)</td><td>Подгруппа 1</td></tr>
+                        <tr><th scope="row" rowspan="2">Вторник</th><td>09:00 – 10:35</td><td>Высшая математика (Практика)</td><td>Вся группа</td></tr>
+                        <tr><td>10:45 – 12:20</td><td>Алгоритмизация и программирование</td><td>Подгруппа 1</td></tr>
+                        <tr><th scope="row">Среда</th><td>13:00 – 14:35</td><td>Основы архитектуры СПС</td><td>Вся группа</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <section id="students" class="reveal">
+            <h2>Список студентов (поиск по таблице)</h2>
+            <div class="row">
+                <input type="search" id="student-search" placeholder="Введите фамилию или имя студента...">
+            </div>
+
+            <div class="table-wrap">
+                <table id="students-table" class="data-table">
+                    <caption>Студенты группы ПИЖ-б-о-26-2</caption>
+                    <thead><tr><th scope="col">№</th><th scope="col">ФИО</th><th scope="col">Подгруппа</th></tr></thead>
+                    <tbody>
+                        <tr><td>1</td><td>Тоторкулова Айхан Рашидовна</td><td>1</td></tr>
+                        <tr><td>2</td><td>Панюков Алексей Юрьевич</td><td>1</td></tr>
+                        <tr><td>3</td><td>Игнатова Анастасия Владимировна</td><td>1</td></tr>
+                        <tr><td>4</td><td>Тукаева Анастасия Маратовна</td><td>1</td></tr>
+                        <tr><td>5</td><td>Сологуб Андрей Александрович</td><td>1</td></tr>
+                        <tr><td>6</td><td>Мирзаханян Артём Геннадьевич</td><td>1</td></tr>
+                        <tr><td>7</td><td>Мойдунова Арууке Шекербековна</td><td>1</td></tr>
+                        <tr><td>8</td><td>Мовзалевская Валентина Валентиновна</td><td>1</td></tr>
+                        <tr><td>9</td><td>Москвитин Владимир Русланович</td><td>1</td></tr>
+                        <tr><td>10</td><td>Шальнев Георгий Сергеевич</td><td>1</td></tr>
+                        <tr><td>11</td><td>Попков Иван Александрович</td><td>1</td></tr>
+                        <tr><td>12</td><td>Вдовыдченко Иван Андреевич</td><td>1</td></tr>
+                        <tr><td>13</td><td>Путятин Игорь Николаевич</td><td>1</td></tr>
+                        <tr><td>14</td><td>Жимаев Максим Юрьевич</td><td>1</td></tr>
+                        <tr><td>15</td><td>Спирянов Илья Вячеславович</td><td>2</td></tr>
+                        <tr><td>16</td><td>Тюнин Кирилл Владиславович</td><td>2</td></tr>
+                        <tr><td>17</td><td>Дрищёв Кирилл Сергеевич</td><td>2</td></tr>
+                        <tr><td>18</td><td>Павлючков Максим Анатольевич</td><td>2</td></tr>
+                        <tr><td>19</td><td>Фальчиков Максим Сергеевич</td><td>2</td></tr>
+                        <tr><td>20</td><td>Захаров Павел Андреевич</td><td>2</td></tr>
+                        <tr><td>21</td><td>Стрелков Роман Викторович</td><td>2</td></tr>
+                        <tr><td>22</td><td>Рамалданов Рустам Тельманович</td><td>2</td></tr>
+                        <tr><td>23</td><td>Трушинский Степан Андреевич</td><td>2</td></tr>
+                        <tr><td>24</td><td>Тоев Умар Аюбович</td><td>2</td></tr>
+                        <tr><td>25</td><td>Тагиров Эдгар Намикович</td><td>2</td></tr>
+                        <tr><td>26</td><td>Магомадов Юсуп Муслимович</td><td>2</td></tr>
+                        <tr><td>27</td><td>Сафонов Ярослав Витальевич</td><td>2</td></tr>
+                        <tr><td>28</td><td>Бакандила Изаак Давид Ле Руа</td><td>2</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+
+    <aside class="sidebar-right">
+        <h3>Институт</h3>
+        <p>Северо-Кавказский федеральный университет (Институт перспективной инженерии).</p>
+    </aside>
+
+    <footer>
+        <p>&copy; 2026 Личный сайт студента СКФУ · Текущее время: <strong id="clock">00:00:00</strong></p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Главная страница</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <div class="header-top">
+            <div class="header-brand">
+                <img id="logo" src="imgur/logo.jpg" alt="Логотип сайта" width="60" height="60">
+                <h1>Мой личный сайт</h1>
+            </div>
+            <button id="theme-toggle" class="btn btn-theme" type="button">Тёмная тема</button>
+        </div>
+        <nav>
+            <input type="checkbox" id="menu-toggle" class="menu-toggle">
+            <label for="menu-toggle" class="burger"><span class="burger-icon">&#9776;</span> Меню</label>
+            <ul class="nav-list">
+                <li><a href="index.html" class="active">Главная</a></li>
+                <li><a href="about.html">Обо мне</a></li>
+                <li><a href="friends.html">Мои друзья</a></li>
+                <li><a href="hobbies.html">Увлечения</a></li>
+                <li><a href="group.html">Группа</a></li>
+                <li><a href="sps.html">СПС</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <aside class="sidebar-left">
+        <h3>Профиль</h3>
+        <p><strong>Студент:</strong> Жимаев Максим</p>
+        <p><strong>Группа:</strong> ПИЖ-б-о-26-2</p>
+        <p><strong>ВУЗ:</strong> СКФУ</p>
+    </aside>
+
+    <main>
+        <div class="marquee">
+            <span class="marquee-text">Лабораторная работа № 8: JavaScript, DOM, события, валидация, localStorage и интерактивная схема СПС!</span>
+        </div>
+
+        <section class="reveal">
+            <h2>Добро пожаловать!</h2>
+            <p>Я студент группы <span class="important">ПИЖ-б-о-26-2</span>. В лабораторной работе № 8 на все страницы добавлена <span class="highlight">интерактивность на JavaScript</span>: переключение темы, живые часы, анимация при скролле, клиентская валидация, To-Do, карта, поиск по таблице и интерактивная схема СПС.</p>
+            <button id="greet-btn" class="btn btn-primary" type="button">Показать приветствие</button>
+        </section>
+
+        <section id="contacts" class="reveal">
+            <h2>Обратная связь (JS-валидация)</h2>
+            <form id="feedback-form" class="custom-form" action="#" method="post" novalidate>
+                <fieldset>
+                    <legend>Отправка сообщения</legend>
+                    <div class="form-grid">
+                        <div class="form-field">
+                            <label for="fb-name">Ваше имя:</label>
+                            <input type="text" id="fb-name" name="fb_name" placeholder="Иван Иванов">
+                            <span id="name-error" class="error-msg"></span>
+                        </div>
+                        <div class="form-field">
+                            <label for="fb-email">Email для ответа:</label>
+                            <input type="email" id="fb-email" name="fb_email" placeholder="name@example.com">
+                            <span id="email-error" class="error-msg"></span>
+                        </div>
+                    </div>
+
+                    <div class="form-field">
+                        <label for="fb-message">Текст сообщения:</label>
+                        <textarea id="fb-message" name="fb_message" rows="3" placeholder="Минимум 10 символов..."></textarea>
+                        <span id="msg-error" class="error-msg"></span>
+                    </div>
+
+                    <div class="form-field">
+                        <label class="choice-label">
+                            <input type="checkbox" id="fb-agree" name="fb_agree">
+                            Согласен на обработку персональных данных
+                        </label>
+                        <span id="agree-error" class="error-msg"></span>
+                    </div>
+
+                    <div class="row">
+                        <button type="submit" class="btn btn-primary">Отправить сообщение</button>
+                        <button type="reset" class="btn btn-secondary">Очистить</button>
+                    </div>
+                    <p id="form-success" class="success-msg"></p>
+                </fieldset>
+            </form>
+        </section>
+    </main>
+
+    <aside class="sidebar-right">
+        <h3>Мои соцсети</h3>
+        <p><a href="https://github.com/maxim-zhimaev?tab=repositories" target="_blank" rel="noopener noreferrer">Мой GitHub профиль</a></p>
+    </aside>
+
+    <footer>
+        <p>&copy; 2026 Личный сайт студента СКФУ · Текущее время: <strong id="clock">00:00:00</strong></p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

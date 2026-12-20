@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Обо мне</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <div class="header-top">
+            <div class="header-brand">
+                <img id="logo" src="imgur/logo.jpg" alt="Логотип сайта" width="60" height="60">
+                <h1>Информация обо мне</h1>
+            </div>
+            <button id="theme-toggle" class="btn btn-theme" type="button">Тёмная тема</button>
+        </div>
+        <nav>
+            <input type="checkbox" id="menu-toggle" class="menu-toggle">
+            <label for="menu-toggle" class="burger"><span class="burger-icon">&#9776;</span> Меню</label>
+            <ul class="nav-list">
+                <li><a href="index.html">Главная</a></li>
+                <li><a href="about.html" class="active">Обо мне</a></li>
+                <li><a href="friends.html">Мои друзья</a></li>
+                <li><a href="hobbies.html">Увлечения</a></li>
+                <li><a href="group.html">Группа</a></li>
+                <li><a href="sps.html">СПС</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <aside class="sidebar-left">
+        <h3>Навигация</h3>
+        <ul>
+            <li><a href="#bio">Биография</a></li>
+            <li><a href="#map-section">Интерактивная карта</a></li>
+            <li><a href="#skills">Таблица навыков</a></li>
+        </ul>
+    </aside>
+
+    <main>
+        <article id="bio" class="reveal">
+            <h2>Биография</h2>
+            <div class="about-grid">
+                <figure>
+                    <img src="imgur/my_photo.jpg" alt="Фото студента" width="220" height="220">
+                    <figcaption>Студент группы ПИЖ-б-о-26-2 Жимаев Максим</figcaption>
+                </figure>
+                <div>
+                    <p>Я студент Северо-Кавказского федерального университета (Институт перспективной инженерии). Моя <a href="group.html">учебная группа</a> изучает разработку и инженерию сложных программных систем.</p>
+                    <button id="details-btn" class="btn btn-primary" type="button">Показать подробности</button>
+                    <div id="bio-details" class="hidden" style="margin-top: 0.75rem;">
+                        <p>Увлекаюсь компьютерами и программированием: пишу на Python, изучаю HTML5, CSS3, JavaScript, Git и проектирование интерфейсов в Figma.</p>
+                    </div>
+                </div>
+            </div>
+        </article>
+
+        <section id="map-section" class="reveal">
+            <h2>Интерактивная карта кампуса СКФУ</h2>
+            <p>Кликните в любую точку области, чтобы поставить или переместить метку и увидеть её координаты:</p>
+            <div id="campus-map" class="campus-map">
+                <span class="map-zone" style="top: 20px; left: 25px;">Корпус № 1 (ИПИ)</span>
+                <span class="map-zone" style="top: 105px; left: 220px;">Библиотека</span>
+                <span class="map-zone" style="bottom: 20px; right: 25px;">Спорткомплекс</span>
+                <div id="map-marker" class="map-marker hidden"></div>
+            </div>
+            <p id="map-coords" style="margin-top: 0.5rem;"><strong>Координаты метки:</strong> кликните по карте</p>
+        </section>
+
+        <section id="skills" class="reveal">
+            <h2>Мои навыки</h2>
+            <div class="table-wrap">
+                <table class="data-table">
+                    <caption>Матрица технических навыков студента</caption>
+                    <thead><tr><th scope="col">Навык</th><th scope="col">Уровень</th><th scope="col">Год освоения</th></tr></thead>
+                    <tbody>
+                        <tr><th scope="row">HTML5 (семантика, формы, таблицы)</th><td>Уверенный</td><td>2026</td></tr>
+                        <tr><th scope="row">CSS3 (Flexbox, Grid, анимации)</th><td>Уверенный</td><td>2026</td></tr>
+                        <tr><th scope="row">JavaScript (DOM, события, localStorage)</th><td>Базовый</td><td>2026</td></tr>
+                        <tr><th scope="row">Python 3 (алгоритмы)</th><td>Уверенный</td><td>2025</td></tr>
+                        <tr><th scope="row">Git / GitHub</th><td>Средний</td><td>2025</td></tr>
+                    </tbody>
+                    <tfoot><tr><td colspan="2">Всего ключевых навыков:</td><td>5</td></tr></tfoot>
+                </table>
+            </div>
+        </section>
+    </main>
+
+    <aside class="sidebar-right">
+        <h3>Мой код</h3>
+        <p><a href="https://github.com/maxim-zhimaev?tab=repositories" target="_blank" rel="noopener noreferrer">GitHub профиль</a></p>
+    </aside>
+
+    <footer>
+        <p>&copy; 2026 Личный сайт студента СКФУ · Текущее время: <strong id="clock">00:00:00</strong></p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
