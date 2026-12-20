@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://maxim-zhimaev.github.io/Introduction-to-Frontend-Development/sitemap.xml

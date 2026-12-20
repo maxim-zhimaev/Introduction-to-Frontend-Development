@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Мои увлечения</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <div class="header-top">
+            <div class="header-brand">
+                <img id="logo" src="imgur/logo.jpg" alt="Логотип сайта" width="60" height="60">
+                <h1>Увлечения и хобби</h1>
+            </div>
+            <button id="theme-toggle" class="btn btn-theme" type="button">Тёмная тема</button>
+        </div>
+        <nav>
+            <input type="checkbox" id="menu-toggle" class="menu-toggle">
+            <label for="menu-toggle" class="burger"><span class="burger-icon">&#9776;</span> Меню</label>
+            <ul class="nav-list">
+                <li><a href="index.html">Главная</a></li>
+                <li><a href="about.html">Обо мне</a></li>
+                <li><a href="friends.html">Мои друзья</a></li>
+                <li><a href="hobbies.html" class="active">Увлечения</a></li>
+                <li><a href="group.html">Группа</a></li>
+                <li><a href="sps.html">СПС</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <aside class="sidebar-left">
+        <h3>Разделы</h3>
+        <ul>
+            <li><a href="#gallery-sec">Галерея</a></li>
+            <li><a href="#slider-sec">Слайдер</a></li>
+            <li><a href="#todo-sec">To-Do список</a></li>
+            <li><a href="#cards-sec">3D-карточки</a></li>
+        </ul>
+    </aside>
+
+    <main>
+        <section id="gallery-sec" class="reveal">
+            <h2>Галерея увлечений (клик по миниатюре)</h2>
+            <img id="gallery-main" class="gallery-main" src="imgur/skiing.jpg" alt="Горные лыжи">
+            <p id="gallery-caption"><strong>Горные лыжи</strong></p>
+            <div class="thumbs">
+                <img class="thumb active" src="imgur/skiing.jpg" alt="Горные лыжи" data-title="Горные лыжи">
+                <img class="thumb" src="imgur/coding.jpg" alt="Программирование" data-title="Программирование">
+                <img class="thumb" src="imgur/gaming.jpg" alt="Компьютерные игры" data-title="Компьютерные игры">
+            </div>
+        </section>
+
+        <section id="slider-sec" class="reveal">
+            <h2>Интерактивный слайдер</h2>
+            <img id="slider-img" class="slider-img" src="imgur/skiing.jpg" alt="Слайд">
+            <p id="slider-caption"></p>
+            <div class="row">
+                <button id="prev-slide" class="btn btn-secondary" type="button">&larr; Назад</button>
+                <button id="next-slide" class="btn btn-primary" type="button">Вперёд &rarr;</button>
+            </div>
+        </section>
+
+        <article id="todo-sec" class="reveal">
+            <h2>To-Do список задач (сохранение в localStorage)</h2>
+            <div class="row">
+                <input type="text" id="todo-input" placeholder="Введите новую задачу...">
+                <button id="todo-add" class="btn btn-primary" type="button">Добавить</button>
+            </div>
+            <p style="font-size: 0.85rem;">Кликните по задаче, чтобы отметить выполненной, или на «✕» для удаления.</p>
+            <ul id="todo-list" class="todo-list"></ul>
+        </article>
+
+        <article id="cards-sec" class="reveal">
+            <h2>Мои увлечения (3D-карточки)</h2>
+            <div class="cards-grid">
+                <div class="card-3d"><div class="card-3d-inner">
+                    <div class="card-front"><img src="imgur/skiing.jpg" alt="Горные лыжи"><h3>Горные лыжи</h3><p>Активный зимний отдых.</p></div>
+                    <div class="card-back"><h3>Горные лыжи</h3><p>Зимние поездки в горы. Оценка: 9 / 10.</p></div>
+                </div></div>
+                <div class="card-3d"><div class="card-3d-inner">
+                    <div class="card-front"><img src="imgur/coding.jpg" alt="Программирование"><h3>Программирование</h3><p>Практические и пет-проекты.</p></div>
+                    <div class="card-back"><h3>Программирование</h3><p>HTML5, CSS3, JS, Python. Оценка: 10 / 10.</p></div>
+                </div></div>
+                <div class="card-3d"><div class="card-3d-inner">
+                    <div class="card-front"><img src="imgur/gaming.jpg" alt="Игры"><h3>Компьютерные игры</h3><p>Командные матчи с друзьями.</p></div>
+                    <div class="card-back"><h3>Компьютерные игры</h3><p>Тактика и кооператив. Оценка: 9 / 10.</p></div>
+                </div></div>
+            </div>
+        </article>
+    </main>
+
+    <aside class="sidebar-right">
+        <h3>Интересный факт</h3>
+        <p>Слово «хобби» изначально означало маленькую лошадку или пони.</p>
+    </aside>
+
+    <footer>
+        <p>&copy; 2026 Личный сайт студента СКФУ · Текущее время: <strong id="clock">00:00:00</strong></p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

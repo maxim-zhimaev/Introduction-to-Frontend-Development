@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Сложные программные системы (ИСПС)</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <div class="header-top">
+            <div class="header-brand">
+                <img id="logo" src="imgur/logo.jpg" alt="Логотип сайта" width="60" height="60">
+                <h1>Инженерия сложных программных систем</h1>
+            </div>
+            <button id="theme-toggle" class="btn btn-theme" type="button">Тёмная тема</button>
+        </div>
+        <nav>
+            <input type="checkbox" id="menu-toggle" class="menu-toggle">
+            <label for="menu-toggle" class="burger"><span class="burger-icon">&#9776;</span> Меню</label>
+            <ul class="nav-list">
+                <li><a href="index.html">Главная</a></li>
+                <li><a href="about.html">Обо мне</a></li>
+                <li><a href="friends.html">Мои друзья</a></li>
+                <li><a href="hobbies.html">Увлечения</a></li>
+                <li><a href="group.html">Группа</a></li>
+                <li><a href="sps.html" class="active">СПС</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <aside class="sidebar-left">
+        <h3>Разделы СПС</h3>
+        <ul>
+            <li><a href="#arch-scheme">Интерактивная схема</a></li>
+            <li><a href="#registry">Фильтр компонентов</a></li>
+            <li><a href="#telemetry-config">Настройка датчика</a></li>
+            <li><a href="#telemetry-data">Таблица телеметрии</a></li>
+        </ul>
+    </aside>
+
+    <main>
+        <div class="marquee">
+            <span class="marquee-text">[Телеметрия] T-01: 87.5 °C (ТРЕВОГА!) &bull; V-03: 3.12 В (ПРЕДУПРЕЖДЕНИЕ) &bull; P-02: 101.3 кПа (НОРМА)</span>
+        </div>
+
+        <article id="arch-scheme" class="reveal">
+            <h2>Интерактивная схема архитектуры СПС</h2>
+            <div class="sps-status-bar">
+                <span class="spinner" aria-hidden="true"></span>
+                <strong>Режим C4 (сохраняется в localStorage):</strong>
+            </div>
+            <div class="row">
+                <button class="btn btn-primary mode-btn" data-mode="context" type="button">Контекст</button>
+                <button class="btn btn-primary mode-btn" data-mode="containers" type="button">Контейнеры</button>
+                <button class="btn btn-primary mode-btn" data-mode="components" type="button">Компоненты</button>
+                <button id="toggle-infra" class="btn btn-secondary" type="button">Скрыть инфраструктурный слой</button>
+            </div>
+            <p id="mode-desc" class="info-box"></p>
+
+            <p>Кликните на любой слой схемы, чтобы подсветить связанные с ним уровни:</p>
+            <div class="arch-layers">
+                <div id="client-layer" class="arch-layer" data-links="logic-layer" data-info="Клиентский слой → Серверная логика: передача настроек по HTTPS REST и получение телеметрии по WebSocket.">
+                    <strong>1. Клиентский слой</strong> — Веб-панель оператора и модуль отчётности
+                </div>
+                <div class="data-flow">&darr; HTTPS REST / WebSocket JSON Stream &uarr;</div>
+
+                <div id="logic-layer" class="arch-layer" data-links="client-layer,data-layer" data-info="Серверная логика ↔ Клиент и Слой данных: API Gateway, проверка порогов тревоги и запись событий.">
+                    <strong>2. Серверная логика</strong> — API Gateway и сервис обработки событий
+                </div>
+                <div class="data-flow">&darr; Kafka / SQL Time-Series / Redis &uarr;</div>
+
+                <div id="data-layer" class="arch-layer" data-links="logic-layer,infra-layer" data-info="Слой данных ↔ Сервер и Инфраструктура: хранение временных рядов в PostgreSQL и кэш состояний в Redis.">
+                    <strong>3. Слой данных</strong> — PostgreSQL и Redis
+                </div>
+                <div class="data-flow">&uarr; MQTT поток с датчиков RTU-05 &uarr;</div>
+
+                <div id="infra-layer" class="arch-layer" data-links="data-layer" data-info="Инфраструктура → Слой данных: контроллеры RTU-05 передают показания датчиков по MQTT в Docker-среду.">
+                    <strong>4. Инфраструктурный слой</strong> — Контроллер RTU-05 и Docker / Linux
+                </div>
+            </div>
+            <p id="relation-info" class="info-box" style="margin-top: 0.75rem;">Выберите слой схемы, чтобы увидеть его взаимосвязи.</p>
+        </article>
+
+        <section id="registry" class="reveal">
+            <h2>Реестр компонентов СПС (фильтрация на JS)</h2>
+            <div class="row">
+                <select id="layer-filter">
+                    <option value="all">Все архитектурные слои</option>
+                    <option value="client">Клиентский слой</option>
+                    <option value="logic">Серверная логика</option>
+                    <option value="data">Слой данных</option>
+                    <option value="infra">Инфраструктура</option>
+                </select>
+                <input type="search" id="tech-search" placeholder="Поиск по компоненту или технологии...">
+            </div>
+            <div class="table-wrap">
+                <table id="components-table" class="data-table">
+                    <caption>Реестр подсистем и технологический стек</caption>
+                    <thead><tr><th scope="col">Слой</th><th scope="col">Компонент</th><th scope="col">Назначение</th><th scope="col">Технологии</th></tr></thead>
+                    <tbody>
+                        <tr data-layer="client"><td>Клиентский</td><td>Веб-панель оператора</td><td>Мониторинг телеметрии</td><td>HTML5, CSS3, JavaScript</td></tr>
+                        <tr data-layer="client"><td>Клиентский</td><td>Модуль отчётности</td><td>Выгрузка журналов аварий</td><td>REST API, PDF/CSV</td></tr>
+                        <tr data-layer="logic"><td>Серверная логика</td><td>API Gateway</td><td>Маршрутизация и авторизация</td><td>Nginx, JWT, TLS</td></tr>
+                        <tr data-layer="logic"><td>Серверная логика</td><td>Сервис событий</td><td>Контроль порогов и тревог</td><td>Python, FastAPI, Kafka</td></tr>
+                        <tr data-layer="data"><td>Слой данных</td><td>Хранилище телеметрии</td><td>Временные ряды и кэш</td><td>PostgreSQL, Redis</td></tr>
+                        <tr data-layer="infra"><td>Инфраструктура</td><td>Контейнерная среда</td><td>Сборка и оркестрация</td><td>Docker, Linux, MQTT</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <article id="telemetry-config" class="reveal">
+            <h2>Конфигурация датчика (JS-валидация)</h2>
+            <form id="telemetry-form" class="custom-form" action="#" method="post" novalidate>
+                <fieldset>
+                    <legend>Параметры сбора данных</legend>
+                    <div class="form-grid">
+                        <div class="form-field">
+                            <label for="device_name">Название устройства:</label>
+                            <input type="text" id="device_name" placeholder="Датчик Т-01">
+                        </div>
+                        <div class="form-field">
+                            <label for="poll_interval">Период опроса (100–60000 мс):</label>
+                            <input type="number" id="poll_interval" value="1000">
+                        </div>
+                        <div class="form-field">
+                            <label for="controller_id">ID контроллера:</label>
+                            <input type="text" id="controller_id" value="RTU-05-AUTO" disabled>
+                        </div>
+                    </div>
+                    <span id="sps-form-error" class="error-msg"></span>
+                    <span id="sps-form-ok" class="success-msg"></span>
+                    <div class="row">
+                        <button type="submit" class="btn btn-primary">Применить настройки</button>
+                        <button type="reset" class="btn btn-secondary">Сбросить</button>
+                    </div>
+                </fieldset>
+            </form>
+        </article>
+
+        <section id="telemetry-data" class="reveal">
+            <h2>Данные телеметрии</h2>
+            <div class="table-wrap">
+                <table class="data-table">
+                    <caption>Журнал показаний датчиков</caption>
+                    <thead><tr><th scope="col">Время</th><th scope="col">Датчик</th><th scope="col">Значение</th><th scope="col">Ед. изм.</th><th scope="col">Статус</th></tr></thead>
+                    <tbody>
+                        <tr><td>10:00:01</td><td>Температура</td><td>45.2</td><td>&deg;C</td><td><span class="status-badge status-normal">Норма</span></td></tr>
+                        <tr><td>10:00:02</td><td>Давление</td><td>101.3</td><td>кПа</td><td><span class="status-badge status-normal">Норма</span></td></tr>
+                        <tr class="row-warning"><td>10:00:03</td><td>Напряжение</td><td>3.12</td><td>В</td><td><span class="status-badge status-warning">Предупреждение</span></td></tr>
+                        <tr class="row-alarm"><td>10:00:04</td><td>Температура</td><td>87.5</td><td>&deg;C</td><td><span class="status-badge status-alarm">Тревога</span></td></tr>
+                        <tr><td>10:00:05</td><td>Вибрация</td><td>0.02</td><td>g</td><td><span class="status-badge status-normal">Норма</span></td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+
+    <aside class="sidebar-right">
+        <h3>Примечание</h3>
+        <p>Интерактивная схема, фильтрация реестра и сохранение режима работают полностью на стороне клиента через JavaScript и <code>localStorage</code>.</p>
+    </aside>
+
+    <footer>
+        <p>&copy; 2026 Личный сайт студента СКФУ · Текущее время: <strong id="clock">00:00:00</strong></p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
