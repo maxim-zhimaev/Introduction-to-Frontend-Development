@@ -1,6 +1,6 @@
 # Личный сайт-портфолио студента СКФУ (профиль ИСПС)
 
-Итоговый учебный веб-проект по дисциплине **«Введение во frontend-разработку»** (лабораторные работы № 1–9).  
+Итоговый учебный веб-проект по дисциплине **«Введение во frontend-разработку»** (лабораторные работы № 1–9).
 **Автор:** Жимаев Максим Юрьевич, группа **ПИЖ-б-о-26-2(1)**, ФГАОУ ВО «СКФУ» (Институт перспективной инженерии).
 
 ## Опубликованный сайт
@@ -29,6 +29,5 @@
 
 ## Локальный запуск
 
-1. Склонируйте репозиторий:
-   ```bash
-   git clone [https://github.com/maxim-zhimaev/Introduction-to-Frontend-Development.git](https://github.com/maxim-zhimaev/Introduction-to-Frontend-Development.git)
+1. Склонируйте репозиторий командой `git clone https://github.com/maxim-zhimaev/Introduction-to-Frontend-Development.git`.
+2. Откройте `LR_9/index.html` в браузере (или запустите через расширение **Live Server** в Visual Studio Code).
